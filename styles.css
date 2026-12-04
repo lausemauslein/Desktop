@@ -108,15 +108,11 @@ body {
 
 /* App Icons */
 
-.desktop-apps {
+.desktop_apps{
   display: flex;
   flex-direction: column;
-  flex-wrap: wrap;
   padding: 1vh;
-}
-
-.Notes{
-  padding-top: 8vh;
+  padding-top: 5vh;
 }
 
 .app-icon {
@@ -191,7 +187,7 @@ input {
   cursor: pointer;
 }
 
-ul li {
+.To__do__List ul li {
   list-style: none;
   padding: 1.2vh 4vh 1.2vh 5vh;
   user-select: none;
@@ -202,7 +198,7 @@ ul li {
   text-align: start;
 }
 
-ul li::before{
+.To__do__List ul li::before{
   content: '';
   position: absolute;
   height: 2.8vh;
@@ -213,21 +209,21 @@ ul li::before{
   left: -0.1vh;
 }
 
-ul li::after{
+.To__do__List ul li::after{
   content: '';
   padding-right: 2vh;
 }
 
-ul li.checked{
+.To__do__List ul li.checked{
   color: rgba(0, 0, 0, 0.5);
   text-decoration: line-through;
 }
 
-ul li.checked::before{
+.To__do__List ul li.checked::before{
   background-color: var(--blue_two);
 }
 
-ul li span{
+.To__do__List ul li span{
   position: absolute;
   right: 1vh;
   top: 50%;
@@ -243,7 +239,7 @@ ul li span{
   justify-content: center;
 }
 
-ul li span:hover{
+.To__do__List ul li span:hover{
   background-color: #c0c0c06b;
 }
 
@@ -365,4 +361,36 @@ form input.equal{
 #map {
   width: 80vh;
   height: 80vh;
+}
+
+/* Crochet Tracker */
+.create{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color:var(--head_blue);
+  border-radius: 3vh;
+  padding: 0;
+  margin-top: 0.5vh;
+  margin-bottom: 2vh;
+  width: auto;
+}
+
+.create button{
+  border-radius: 10vh;
+  background-color: var(--blue_two);
+  color: var(--fake_black);
+  border: none;
+  outline: none;
+  padding: 1.2vh 2.5vh;
+  margin: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.Crochet_Window h2{
+  padding-top: 0;
+  margin-top: 0;
+  padding-left: 2vh;
 }
