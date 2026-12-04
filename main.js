@@ -28,6 +28,7 @@ initializeWindow("notes");
 initializeWindow("weather");
 initializeWindow("calculator")
 initializeWindow("map")
+initializeWindow("crochet")
 
 var welcomeScreen = document.querySelector("#window");
 if (welcomeScreen) {
@@ -238,4 +239,18 @@ searchBox.addEventListener("keypress", (event) => {
   }
 });
 
-/* Map */
+inputLocation.addEventListener("keydown", (event) => {
+  $('#location').val( $("location").val().slice(0,-1) );
+});
+
+/* Calculator */
+document.addEventListener("keydown", (event) => {
+    let pressedKey = event.key;
+
+    const Buttonies = document.querySelector(`[data-key="${pressedKey}"]`)
+
+    if (Buttonies) {
+        event.preventDefault();
+        Buttonies.click();
+    }
+})
