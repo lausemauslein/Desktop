@@ -21,26 +21,31 @@
   </div>
 
   <!-- Desktop Apps / Icons -->
-  <div id="notesIcon" class="desktop-apps Notes">
-    <div class="app-icon">
+   <div class="desktop_apps">
+    <div id="notesIcon" class="app-icon">
       <img class="selected-img" src="Notes.png" alt="To-do" style="background-color: white;">
       <p class="app-text">To-do</p>
     </div>
-  </div>
 
-  <div id="weatherIcon" class="app-icon">
-    <img class="selected-img" src="cloudy.png" alt="Weather" style="background-color: white;">
-    <p class="app-text">Weather</p>
-  </div>
-  
-  <div id="calculatorIcon" class="app-icon">
-      <img class="selected-img" src="calculator.png" alt="Calculator" style="background-color: white;">
-      <p class="app-text">Calculator</p>
-  </div>
+    <div id="weatherIcon" class="app-icon">
+      <img class="selected-img" src="cloudy.png" alt="Weather" style="background-color: white;">
+      <p class="app-text">Weather</p>
+    </div>
+    
+    <div id="calculatorIcon" class="app-icon">
+        <img class="selected-img" src="calculator.png" alt="Calculator" style="background-color: white;">
+        <p class="app-text">Calculator</p>
+    </div>
 
-  <div id="mapIcon" class="app-icon">
-      <img class="selected-img" src="map.png" alt="Map" style="background-color: white;">
-      <p class="app-text">Map</p>
+    <div id="mapIcon" class="app-icon">
+        <img class="selected-img" src="map.png" alt="Map" style="background-color: white;">
+        <p class="app-text">Map</p>
+    </div>
+
+    <div id="crochetIcon" class="app-icon">
+        <img class="selected-img" src="crochet.png" alt="Crochet" style="background-color: white;">
+        <p class="app-text">Crochet<br> Tracker</p>
+    </div>
   </div>
 
   <!-- Welcome Window -->
@@ -80,7 +85,7 @@
 
     <div class="window-content weather">
       <div class="search">
-        <input id="location" type="text" placeholder="Type in any location!" spellcheck="false">
+        <input id=" " type="text" placeholder="Type in any location!" spellcheck="false">
         <button class="add_item"><img class="search_icon" src="search.png" alt="magnifying glass Icon"></button>
       </div>
 
@@ -124,37 +129,37 @@
             <input type="text" name="show_numbers">
           </div>
           <div>
-            <input type="button" value="AC" onclick="show_numbers.value = '' ">
-            <input type="button" value="DE" onclick="show_numbers.value = show_numbers.value.toString().slice(0,-1)">
-            <input type="button" value="." onclick="show_numbers.value += '.' ">
-            <input type="button" value="/" onclick="show_numbers.value += '/' ">
+            <input data-key="c" type="button" value="AC" onclick="show_numbers.value = '' ">
+            <input data-key="Backspace" type="button" value="DE" onclick="show_numbers.value = show_numbers.value.toString().slice(0,-1)">
+            <input data-key="." type="button" value="." onclick="show_numbers.value += '.' ">
+            <input data-key="/" type="button" value="/" onclick="show_numbers.value += '/' ">
           </div>
 
           <div>
-            <input type="button" value="7" onclick="show_numbers.value += '7' ">
-            <input type="button" value="8" onclick="show_numbers.value += '8' ">
-            <input type="button" value="9" onclick="show_numbers.value += '9' ">
-            <input type="button" value="*" onclick="show_numbers.value += '*' ">
+            <input data-key="7" type="button" value="7" onclick="show_numbers.value += '7' ">
+            <input data-key="8" type="button" value="8" onclick="show_numbers.value += '8' ">
+            <input data-key="9" type="button" value="9" onclick="show_numbers.value += '9' ">
+            <input data-key="*" type="button" value="*" onclick="show_numbers.value += '*' ">
           </div>
 
           <div>
-            <input type="button" value="4" onclick="show_numbers.value += '4' ">
-            <input type="button" value="5" onclick="show_numbers.value += '5' ">
-            <input type="button" value="6" onclick="show_numbers.value += '6' ">
-            <input type="button" value="-" onclick="show_numbers.value += '-' ">
+            <input data-key="4" type="button" value="4" onclick="show_numbers.value += '4' ">
+            <input data-key="5" type="button" value="5" onclick="show_numbers.value += '5' ">
+            <input data-key="6" type="button" value="6" onclick="show_numbers.value += '6' ">
+            <input data-key="-" type="button" value="-" onclick="show_numbers.value += '-' ">
           </div>
 
           <div>
-            <input type="button" value="1" onclick="show_numbers.value += '1' ">
-            <input type="button" value="2" onclick="show_numbers.value += '2' ">
-            <input type="button" value="3" onclick="show_numbers.value += '3' ">
-            <input type="button" value="+" onclick="show_numbers.value += '+' ">
+            <input data-key="1" type="button" value="1" onclick="show_numbers.value += '1' ">
+            <input data-key="2" type="button" value="2" onclick="show_numbers.value += '2' ">
+            <input data-key="3" type="button" value="3" onclick="show_numbers.value += '3' ">
+            <input data-key="+" type="button" value="+" onclick="show_numbers.value += '+' ">
           </div>
 
           <div>
-            <input type="button" value="??">
-            <input type="button" value="0" onclick="show_numbers.value = '0' ">
-            <input type="button" value="="class="equal" onclick="show_numbers.value = eval(show_numbers.value)" >
+            <input data-key="s" type="button" value="??">
+            <input data-key="0" type="button" value="0" onclick="show_numbers.value += '0' ">
+            <input data-key="Enter" data-key="=" type="button" value="="class="equal" onclick="show_numbers.value = eval(show_numbers.value)" >
           </div>
 
         </form>
@@ -173,7 +178,25 @@
     <script src="map.js" type="module"></script>
   </div>
 
-  <script src="main.js" defer></script>
+  <div class="window" id="crochet" style="display: none;">
+    <div class="windowheader" id="crochetheader">
+      <div class="closebutton" id="crochetclose">X</div>
+    </div>
 
+    <div class="window-content Crochet_Window">
+      <h2>Crochet &#129419 Tracker</h2>
+      <div class="create">
+        <input type="text" name="Project_Name" spellcheck="false" placeholder="Project Name">
+        <button>Create &#129668</button>
+      </div>
+       <ul id="projects">
+        <li class="projectWindow">Task 1</li>
+        <li>Task 2</li>
+        <li>Task 3</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="main.js" defer></script>
 </body>
 </html>
