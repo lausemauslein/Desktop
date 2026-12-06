@@ -94,6 +94,13 @@ function openWindow(element) {
   biggestIndex++;
   element.style.zIndex = biggestIndex;
   if (topBar) topBar.style.zIndex = biggestIndex + 1;
+
+  // refresh map size when visible
+  if (element.id === "map" && window.lausemausMap) {
+    setTimeout(() => {
+      window.lausemausMap.invalidateSize();
+    }, 10);
+  }
 }
 
 function makeClosable(closeButtonId, targetScreen) {
