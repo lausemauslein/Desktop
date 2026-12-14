@@ -30,7 +30,7 @@ initializeWindow("calculator")
 initializeWindow("map")
 initializeWindow("crochet")
 initializeWindow("pomodoro")
-initializeIcon("settings")
+initializeIcon("PomodoroSettings")
 
 var welcomeScreen = document.querySelector("#window");
 if (welcomeScreen) {
