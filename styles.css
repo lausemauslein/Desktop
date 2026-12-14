@@ -535,7 +535,7 @@ iframe{
   margin-bottom: 2vh;
 }
 
-.set_info_pomodoro input[type="number"] {
+.time-settings input[type="number"] {
   padding: 0.5vh;
   border: 1px solid #ddd;
   border-radius: 5px;
@@ -546,13 +546,8 @@ iframe{
   margin-top: 1vh;
 }
 
-.set_info_pomodoro select, input[type="range"] {
+.soundscapes select, input[type="range"] {
   width: 100%;
   margin-top: 0.5vh;
   padding: 0.5vh;
-}
-
-#settings{
-  top: 20vh; 
-  left: 60vh;
 }
