@@ -45,6 +45,12 @@
         <img class="selected-img" src="crochet.png" alt="Crochet" style="background-color: white;">
         <p class="app-text">Crochet<br> Tracker</p>
     </div>
+
+    <div id="pomodoroIcon" class="app-icon">
+        <img class="selected-img" src="timer.png" alt="Timer" style="background-color: white;">
+        <p class="app-text">Pomodoro <br> Timer</p>
+    </div>
+
   </div>
 
   <!-- Welcome Window -->
@@ -52,8 +58,8 @@
     <div class="windowheader" id="drag">
       <div class="closebutton" id="close">X</div>
     </div>
-    <div class="window-content">
-      <p>Learn to draggy</p>
+    <div class="window-content Hello">
+      <iframe height="100%" width="100%" src=" https://lausemauslein.github.io/This-is-Me/"></iframe>
     </div>
   </div>  
 
@@ -194,6 +200,69 @@
         <li>Task 3</li>
       </ul>
     </div>
+  </div>
+
+    <div class="window" id="pomodoro" style="display: none;">
+      <div class="windowheader" id="pomodoroheader">
+        <div class="closebutton" id="pomodoroclose">X</div>
+      </div>
+
+      <div class="window-content pomodoro">
+        <div id="settingsIcon" class="app-icon">
+          <h1>Pomodoro Timer</h1>
+          <img class="selected-img" src="gear.png" alt="gear Icon">
+        </div>
+
+        <div class="timer-display">
+          <span id="timer">25:00</span>
+        </div>
+
+        <div class="controls">
+          <button id="startBtn">Start</button>
+          <button id="pauseBtn">Pause</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="window" id="settings" style="display: none;">
+      <div class="windowheader" id="settingsheader">
+        <div class="closebutton" id="settingsclose">X</div>
+      </div>
+
+      <div class="window-content settings">
+        <div class="set_info_pomodoro">
+          <div class="time-settings">
+              <div>
+                <label>Focus (min):</label>
+                <input type="number" id="focusTime" min="1" max="60" value="25">
+              </div>
+              <div>
+                <label>Short Break (min):</label>
+                <input type="number" id="shortBreak" min="1" max="30" value="5">
+              </div>
+              <div>
+                <label>Long Break (min):</label>
+                <input type="number" id="longBreak" min="1" max="60" value="15">
+              </div>
+          </div>
+
+          <div class="soundscapes">
+            <h3>Soundscapes</h3>
+            <select id="soundSelect">
+              <option value="none">None</option>
+              <option value="rain">Rain</option>
+              <option value="forest">Forest</option>
+              <option value="ocean">Ocean</option>
+              <option value="coffee">Coffee Shop</option>
+            </select>
+            <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
+          </div>
+          
+        </div>
+      </div>
+      
+
   </div>
   <script src="main.js" defer></script>
   <script src="map.js" defer></script>
