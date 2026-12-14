@@ -1,5 +1,6 @@
 :root{
   --head_blue:#cfe8ef;
+  --head_blue_hover:#e6f8fd;
   --fake_black:#1d3f49;
   --light_white:#ffffffb2;
   --blue_two:rgb(170, 216, 253);
@@ -111,16 +112,20 @@ body {
 .desktop_apps{
   display: flex;
   flex-direction: column;
-  padding: 1vh;
+  flex-wrap: wrap;
   padding-top: 5vh;
   align-items: flex-start;
+  gap: 3vh;
 }
 
 .app-icon {
   text-align: center;
   padding: 16px;
-  width: fit-content;
+  width: 64px;
+  height: 64px;
   cursor: pointer;
+  box-sizing: content-box;
+  flex-shrink: 0;
 }
 
 .app-icon img {
@@ -403,4 +408,151 @@ form input.equal{
   padding-top: 0;
   margin-top: 0;
   padding-left: 2vh;
+}
+
+.Crochet_Window ul li {
+  list-style: none;
+  padding: 1.2vh 4vh 1.2vh 5vh;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+  max-width: 100%;
+  word-break: break-word;
+  text-align: start;
+}
+
+.Crochet_Window ul li::before{
+  content: '';
+  position: absolute;
+  top: 1vh;
+  left: -0.1vh;
+}
+
+.Crochet_Window ul li::after{ 
+  content: '';
+  position: absolute;
+  height: 2vh;
+  width: 2vh;
+  border-radius: 50%;
+  border: var(--blue_two) solid 0.4vh;
+  margin-left: 1vh;
+}
+
+.Crochet_Window ul li span{
+  position: absolute;
+  right: 1vh;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3vh;
+  height: 3vh;
+  font-size: 18px;
+  color: var(--fake_black);
+  text-align: center;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Crochet_Window li span:hover{
+  background-color: #c0c0c06b;
+}
+
+/* Hello Window */
+.Hello{
+  height: 60vh;
+  width: 90vh;
+  padding: 0;
+  margin: 0;
+}
+
+iframe{
+  border: none;
+}
+
+/* Pomodoro Timer */
+.pomodoro .selected-img{
+  width: 7vh;
+  height: 7vh;
+}
+
+.pomodoro .app-icon{
+  display: flex;
+  align-items: center;
+  margin: 0;
+
+}
+
+.timer-display {
+  font-size: 10vh;
+  text-align: center;
+  font-weight: bold;
+  color: var(--fake_black);
+  margin: 0 0 1vh 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 2vh;
+  margin-bottom: 2vh;
+}
+
+.controls button{
+  background-color: var(--head_blue);
+  font-size: 2.8vh;
+  border-radius: 10vh;
+  padding: 0.8vh 1.5vh;
+  border: none;
+  color: var(--fake_black);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.controls button:hover {
+  transform: translateY(-2px);
+  background-color: var(--head_blue_hover);
+}
+ /* Pomodoro Timer Settings */ 
+
+.set_info_pomodoro{
+  background: var(--bg-color);
+  padding: 1.5vh;
+  border-radius: 10px;
+  margin-bottom: 2vh;
+}
+
+.time-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1vh;
+  margin-top: 1vh;
+}
+
+.time-settings div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2vh;
+}
+
+.set_info_pomodoro input[type="number"] {
+  padding: 0.5vh;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-top: 0.3vh;
+}
+
+.soundscapes {
+  margin-top: 1vh;
+}
+
+.set_info_pomodoro select, input[type="range"] {
+  width: 100%;
+  margin-top: 0.5vh;
+  padding: 0.5vh;
+}
+
+#settings{
+  top: 20vh; 
+  left: 60vh;
 }
