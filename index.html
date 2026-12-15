@@ -208,9 +208,17 @@
       </div>
 
       <div class="window-content pomodoro">
-        <div id="PomodoroSettingsIcon" class="app-icon">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
           <h1>Pomodoro Timer</h1>
-          <img class="selected-img" src="gear.png" alt="gear Icon">
+          <div id="PomodoroSettingsIcon" style="cursor: pointer;">
+            <img class="selected-img" src="gear.png" alt="gear Icon">
+          </div>
+        </div>
+
+        <div class="session">
+          <button id="Focus">Pomodoro</button>
+          <button id="Short_Break">Short Break</button>
+          <button id="Long_Break">Long Break</button>
         </div>
 
         <div class="timer-display">
@@ -252,11 +260,11 @@
           <div class="soundscapes">
             <h3>Soundscapes</h3>
             <select id="soundSelect">
-              <option value="none">None</option>
-              <option value="rain">Rain</option>
-              <option value="forest">Forest</option>
-              <option value="ocean">Ocean</option>
-              <option value="coffee">Coffee Shop</option>
+              <option value="kitchen">Kitchen</option>
+              <option value="bell">Bell</option>
+              <option value="bird">Bird</option>
+              <option value="digital">Digital</option>
+              <option value="wood">Surprise</option>
             </select>
             <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
           </div>
