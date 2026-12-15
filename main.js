@@ -30,7 +30,7 @@ initializeWindow("calculator")
 initializeWindow("map")
 initializeWindow("crochet")
 initializeWindow("pomodoro")
-initializeIcon("PomodoroSettings")
+initializeWindow("PomodoroSettings")
 
 var welcomeScreen = document.querySelector("#window");
 if (welcomeScreen) {
@@ -170,6 +170,7 @@ const inputBox = document.getElementById("input_box");
 const listContainter = document.getElementById("list_containter");
 
 function addTask() {
+  if (!inputBox || !listContainter) return;
   if (inputBox.value === '') {
     alert("Please enter a task");
   } else {
@@ -183,13 +184,15 @@ function addTask() {
   inputBox.value = "";
 }
 
-listContainter.addEventListener("click", function(e) {
-  if (e.target.tagName === "LI") {
-    e.target.classList.toggle("checked");
-  } else if (e.target.tagName === "SPAN") {
-    e.target.parentElement.remove();
-  }
-});
+if (listContainter) {
+  listContainter.addEventListener("click", function(e) {
+    if (e.target.tagName === "LI") {
+      e.target.classList.toggle("checked");
+    } else if (e.target.tagName === "SPAN") {
+      e.target.parentElement.remove();
+    }
+  });
+}
 
 /* Weather */
 const apiKey = "15fd7c65f68584631e7eaa9d60d6f872";
@@ -198,7 +201,7 @@ const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q="
 const searchBox = document.querySelector(".search input")
 const searchBtn = document.querySelector(".search button")
 const weatherIcon = document.querySelector(".weather_icon")
-const inputLocation = document.getElementById("location");
+const inputLocation = searchBox;
 
 async function checkWeather(city){
   const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
@@ -234,23 +237,21 @@ async function checkWeather(city){
     document.querySelector(".error").style.display = "none";
   }
 
-  inputLocation.value = "";
+  if (inputLocation) inputLocation.value = "";
 
 }
 
-searchBtn.addEventListener("click", () => {
-  checkWeather(searchBox.value);
-});
-
-searchBox.addEventListener("keypress", (event) => {
-  if (event.key === "Enter") {
+if (searchBtn && searchBox) {
+  searchBtn.addEventListener("click", () => {
     checkWeather(searchBox.value);
-  }
-});
+  });
 
-inputLocation.addEventListener("keydown", (event) => {
-  $('#location').val( $("location").val().slice(0,-1) );
-});
+  searchBox.addEventListener("keypress", (event) => {
+    if (event.key === "Enter") {
+      checkWeather(searchBox.value);
+    }
+  });
+}
 
 /* Calculator */
 document.addEventListener("keydown", (event) => {
@@ -274,31 +275,245 @@ class PomodoroTimer {
         this.isRunning = false;
         this.interval = null;
         this.sessionCount = 0;
-        this.currentSession = 'focus';
-
-        this.stats = {
-            completedSessions: 0,
-            totalFocusTime: 0,
-            streak: 0,
-            lastDate: null
-        };
-
+        this.currentSession = "focus";
         this.sounds = {
-            rain: new Audio('./sounds/rain.mp3'),
-            forest: new Audio('./sounds/forest.mp3'),
-            ocean: new Audio('./sounds/ocean.mp3'),
-            coffee: new Audio('./sounds/coffee-shop.mp3')
+            kitchen: new Audio('kitchen.mp3'),
+            bell: new Audio('bell.mp3'),
+            bird: new Audio('bird.mp3'),
+            digital: new Audio('digital.mp3'),
+            wood: new Audio('wood.mp3')
         };
 
         this.initElements();
-        this.loadStats();
+        this.loadSettings();
         this.bindEvents();
         this.updateDisplay();
     }
 
-    // ... (rest of the JavaScript code as provided)
+    initElements() {
+        this.timerDisplay = document.getElementById('timer');
+        this.startBtn = document.getElementById('startBtn');
+        this.pauseBtn = document.getElementById('pauseBtn');
+        this.resetBtn = document.getElementById('resetBtn');
+        this.focusBtn = document.getElementById('Focus');
+        this.shortBreakBtn = document.getElementById('Short_Break');
+        this.longBreakBtn = document.getElementById('Long_Break');
+        this.focusInput = document.getElementById('focusTime');
+        this.shortBreakInput = document.getElementById('shortBreak');
+        this.longBreakInput = document.getElementById('longBreak');
+        this.soundSelect = document.getElementById('soundSelect');
+        this.volumeControl = document.getElementById('volume');
+        this.settingsIcon = document.getElementById('PomodoroSettingsIcon');
+        this.settingsWindow = document.getElementById('PomodoroSettings');
+        this.settingsClose = document.getElementById('PomodoroSettingsclose');
+    }
+
+    bindEvents() {
+        if (this.startBtn)
+            this.startBtn.addEventListener('click', () => this.start());
+        if (this.pauseBtn)
+            this.pauseBtn.addEventListener('click', () => this.pause());
+        if (this.resetBtn)
+            this.resetBtn.addEventListener('click', () => this.reset());
+        if (this.focusBtn)
+            this.focusBtn.addEventListener('click', () => this.setFocus());
+        if (this.shortBreakBtn)
+            this.shortBreakBtn.addEventListener('click', () => this.setShortBreak());
+        if (this.longBreakBtn)
+            this.longBreakBtn.addEventListener('click', () => this.setLongBreak());
+        if (this.focusInput)
+            this.focusInput.addEventListener('input', () => this.updateTimes());
+        if (this.shortBreakInput)
+            this.shortBreakInput.addEventListener('input', () => this.updateTimes());
+        if (this.longBreakInput)
+            this.longBreakInput.addEventListener('input', () => this.updateTimes());
+        if (this.volumeControl)
+            this.volumeControl.addEventListener('input', () => this.updateVolume());
+        if (this.settingsIcon)
+            this.settingsIcon.addEventListener(
+                'click',
+                () => openWindow(this.settingsWindow)
+            );
+        if (this.settingsClose)
+            this.settingsClose.addEventListener(
+                'click',
+                () => this.saveSettings()
+            );
+    }
+
+    setFocus() {
+        this.pause();
+        this.currentSession = "focus";
+        this.currentTime = this.focusTime;
+        this.updateDisplay();
+    }
+
+    setShortBreak() {
+        this.pause();
+        this.currentSession = "shortBreak";
+        this.currentTime = this.shortBreak;
+        this.updateDisplay();
+    }
+
+    setLongBreak() {
+        this.pause();
+        this.currentSession = "longBreak";
+        this.currentTime = this.longBreak;
+        this.updateDisplay();
+    }
+
+    updateTimes() {
+        this.focusTime = this.getMinutes(this.focusInput, 25) * 60;
+        this.shortBreak = this.getMinutes(this.shortBreakInput, 5) * 60;
+        this.longBreak = this.getMinutes(this.longBreakInput, 15) * 60;
+        this.saveSettings();
+        this.reset();
+    }
+
+    getMinutes(input, fallback) {
+        if (!input) return fallback;
+        const value = parseInt(input.value, 10);
+        if (!Number.isFinite(value))
+            return fallback;
+        return value;
+    }
+
+    loadSettings() {
+        try {
+            const saved = JSON.parse(
+                localStorage.getItem('pomodoroSettings')
+            );
+
+            if (saved) {
+                if (this.focusInput)
+                    this.focusInput.value = saved.focusTime ?? 25;
+                if (this.shortBreakInput)
+                    this.shortBreakInput.value = saved.shortBreak ?? 5;
+                if (this.longBreakInput)
+                    this.longBreakInput.value = saved.longBreak ?? 15;
+                if (this.soundSelect)
+                    this.soundSelect.value = saved.sound ?? "kitchen";
+                if (this.volumeControl)
+                    this.volumeControl.value = saved.volume ?? 0.5;
+            }
+        } catch (error) {
+            console.warn(error);
+        }
+
+        this.focusTime = this.getMinutes(this.focusInput, 25) * 60;
+        this.shortBreak = this.getMinutes(this.shortBreakInput, 5) * 60;
+        this.longBreak = this.getMinutes(this.longBreakInput, 15) * 60;
+
+        this.currentTime = this.focusTime;
+    }
+
+    saveSettings() {
+        const settings = {
+            focusTime: this.getMinutes(this.focusInput, 25),
+            shortBreak: this.getMinutes(this.shortBreakInput, 5),
+            longBreak: this.getMinutes(this.longBreakInput, 15),
+            sound: this.soundSelect ? this.soundSelect.value : "kitchen",
+            volume: this.volumeControl ? this.volumeControl.value : 0.5
+        };
+
+        localStorage.setItem(
+            'pomodoroSettings',
+            JSON.stringify(settings)
+        );
+    }
+
+    start() {
+        if (!this.isRunning) {
+            this.isRunning = true;
+            this.interval = setInterval(
+                () => this.tick(),
+                1000
+            );
+        }
+    }
+
+    pause() {
+        this.isRunning = false;
+        clearInterval(this.interval);
+    }
+
+    reset() {
+        this.pause();
+
+        if (this.currentSession === "focus") {
+            this.currentTime = this.focusTime;
+        } else if (this.currentSession === "shortBreak") {
+            this.currentTime = this.shortBreak;
+        } else {
+            this.currentTime = this.longBreak;
+        }
+
+        this.updateDisplay();
+    }
+
+    tick() {
+        if (this.currentTime > 0) {
+            this.currentTime--;
+
+            this.updateDisplay();
+        } else {
+            this.completeSession();
+        }
+    }
+
+    playNotification() {
+
+    if (!this.soundSelect) return;
+    const selectedSound = this.soundSelect.value;
+    const sound = this.sounds[selectedSound];
+    if (sound) {
+        sound.pause();
+        sound.currentTime = 0;
+        sound.volume = this.volumeControl.value;
+        sound.play();
+    }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    new PomodoroTimer();
-});
+    completeSession() {
+        this.pause();
+
+        this.playNotification();
+
+        if (this.currentSession === "focus") {
+
+            this.sessionCount++;
+
+            if (this.sessionCount % 4 === 0) {
+                this.currentSession = "longBreak";
+                this.currentTime = this.longBreak;
+            } else {
+                this.currentSession = "shortBreak";
+                this.currentTime = this.shortBreak;
+            }
+
+        } else {
+            this.currentSession = "focus";
+            this.currentTime = this.focusTime;
+        }
+
+        this.updateDisplay();
+    }
+
+    updateVolume() {
+        const volume = this.volumeControl.value;
+
+        Object.values(this.sounds).forEach(sound => {
+            sound.volume = volume;
+        });
+
+        this.saveSettings();
+    }
+
+    updateDisplay() {
+    if (!this.timerDisplay) return;
+    const minutes = Math.floor(this.currentTime / 60);
+    const seconds = this.currentTime % 60;
+    this.timerDisplay.textContent =
+        `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+}
+}
