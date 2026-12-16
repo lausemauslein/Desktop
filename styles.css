@@ -3,7 +3,9 @@
   --head_blue_hover:#e6f8fd;
   --fake_black:#1d3f49;
   --light_white:#ffffffb2;
-  --blue_two:rgb(170, 216, 253);
+  --blue_two:#aad8fd;
+  --light_gray:#8d9fb8;
+  --dark_blue:#4277b3;
 }
 
 
@@ -110,11 +112,17 @@ body {
 /* App Icons */
 
 .desktop_apps{
+  position: fixed;
+  top: 6vh;
+  right: 0;
+  bottom: 0vh;
+  left: 0;
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
-  padding-top: 5vh;
+  margin: 0;
   align-items: flex-start;
+  align-content: flex-start;
   gap: 3vh;
 }
 
@@ -129,8 +137,8 @@ body {
 }
 
 .app-icon img {
-  width: 64px;
-  height: 64px;
+  width: 62px;
+  height: 62px;
   border-radius: 16px;
   object-fit: cover;
 }
@@ -471,23 +479,27 @@ iframe{
 }
 
 /* Pomodoro Timer */
-.pomodoro .selected-img{
-  width: 7vh;
-  height: 7vh;
+.pomodoro .Heading{
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 10px;
+  padding-top: 0;
+  margin-top: 0;
+  padding-left: 2vh;
+  color: var(--fake_black);
 }
 
-.pomodoro .app-icon{
-  display: flex;
-  align-items: center;
-  margin: 0;
-
+.pomodoro .selected-img{
+  width: 5vh;
+  height: 5vh;
 }
 
 .timer-display {
-  font-size: 10vh;
+  font-size: 13vh;
   text-align: center;
   font-weight: bold;
-  color: var(--fake_black);
+  color: var(--light_gray);
   margin: 0 0 1vh 0;
 }
 
@@ -499,31 +511,36 @@ iframe{
 }
 
 .controls button, .session button{
-  background-color: var(--head_blue);
-  font-size: 2.8vh;
+  font-size: 2.5vh;
   border-radius: 10vh;
   padding: 0.8vh 1.5vh;
   border: none;
   color: var(--fake_black);
   cursor: pointer;
   transition: transform 0.2s, background-color 0.2s;
+  box-sizing: border-box;
+  font-family: inherit;
+  background-color: var(--head_blue);
+  outline: none;
+  margin: 0;
 }
 
-.controls button:hover {
+.controls button:hover, .session button:hover {
   transform: translateY(-2px);
-  background-color: var(--head_blue_hover);
+  background-color: var(--blue_two);
 }
 
  /* Pomodoro Timer Settings */ 
 
 .set_info_pomodoro{
-  background: var(--bg-color);
+  background: none;
   padding: 1.5vh;
   border-radius: 10px;
-  margin-bottom: 2vh;
+  margin-bottom: 1.5vh;
 }
 
 .time-settings {
+  color: var(--fake_black);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1vh;
@@ -541,14 +558,126 @@ iframe{
   border: 1px solid #ddd;
   border-radius: 5px;
   margin-top: 0.3vh;
+  color: var(--fake_black);
 }
 
 .soundscapes {
   margin-top: 1vh;
 }
 
+.soundscapes h3{
+  color: var(--fake_black);
+}
+
 .soundscapes select, input[type="range"] {
   width: 100%;
   margin-top: 0.5vh;
   padding: 0.5vh;
+  color: var(--fake_black);
+}
+
+#volume{
+  appearance: none;
+  background: var(--blue_two);
+  width: 100%;
+  height: 1.6vh;
+  border-radius: 0.4vh;
+  cursor: pointer;
+  margin: 4vh 0;
+}
+
+#volume::-webkit-slider-thumb{
+  appearance: none;
+  background: var(--dark_blue);
+  width: 3vh;
+  height: 3vh;
+  border-radius: 50%;
+  border: 0.8vh solid var(--dark_blue);
+}
+
+/* Music Player */
+.music_player{
+  background:var(--head_blue);
+  text-align: center;
+  width: 40vh;
+  padding: 0 2.5vh 3.5vh;
+}
+
+.music_player nav{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2vh;
+  margin-bottom: 2vh;
+  padding: 1vh;
+}
+
+.circle img{
+  width: 5vh;
+  height: 5vh;
+}
+
+.music_player h1{
+  font-size: 4.8vh;
+  font-weight: 400;
+  color: var(--fake_black);
+  margin-top: 2vh;
+  width:39vh ;
+}
+
+.music_player p{
+  font-size: 2.8vh;
+  color: var(--fake_black);
+  width:39vh ;
+}
+
+.song-img{
+  max-width: 39vh;
+}
+
+.music_player audio{
+  width:39vh ;
+}
+
+#progress{
+  appearance: none;
+  background: var(--blue_two);
+  width:39vh ;
+  height: 1.6vh;
+  border-radius: 0.4vh;
+  cursor: pointer;
+  margin: 4vh 0;
+  
+}
+
+#progress::-webkit-slider-thumb{
+  appearance: none;
+  background: var(--dark_blue);
+  width: 3vh;
+  height: 3vh;
+  border-radius: 50%;
+  border: 0.8vh solid var(--dark_blue);
+}
+
+.music_control{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.music_control img{
+  width: 6vh;
+  height: 6vh;
+  margin: 2vh;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.music_control img:nth-child(2){
+  transform: scale(1.5);
+  background: none;
 }
