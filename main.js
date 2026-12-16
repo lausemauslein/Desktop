@@ -267,253 +267,251 @@ document.addEventListener("keydown", (event) => {
 
 /* Pomodoro Timer */
 class PomodoroTimer {
-    constructor() {
-        this.focusTime = 25 * 60;
-        this.shortBreak = 5 * 60;
-        this.longBreak = 15 * 60;
-        this.currentTime = this.focusTime;
-        this.isRunning = false;
-        this.interval = null;
-        this.sessionCount = 0;
-        this.currentSession = "focus";
-        this.sounds = {
-            kitchen: new Audio('kitchen.mp3'),
-            bell: new Audio('bell.mp3'),
-            bird: new Audio('bird.mp3'),
-            digital: new Audio('digital.mp3'),
-            wood: new Audio('wood.mp3')
-        };
+  constructor() {
+    this.focusTime = 25 * 60;
+    this.shortBreak = 5 * 60;
+    this.longBreak = 15 * 60;
+    this.currentTime = this.focusTime;
+    this.isRunning = false;
+    this.interval = null;
+    this.sessionCount = 0;
+    this.currentSession = "focus";
+    this.sounds = {
+        kitchen: new Audio('kitchen.mp3'),
+        bell: new Audio('bell.mp3'),
+        bird: new Audio('bird.mp3'),
+        digital: new Audio('digital.mp3'),
+        wood: new Audio('wood.mp3')
+    };
+    this.initElements();
+    this.loadSettings();
+    this.bindEvents();
+    this.updateDisplay();
+  }
 
-        this.initElements();
-        this.loadSettings();
-        this.bindEvents();
-        this.updateDisplay();
-    }
+  initElements() {
+    this.timerDisplay = document.getElementById('timer');
+    this.startBtn = document.getElementById('startBtn');
+    this.pauseBtn = document.getElementById('pauseBtn');
+    this.resetBtn = document.getElementById('resetBtn');
+    this.focusBtn = document.getElementById('Focus');
+    this.shortBreakBtn = document.getElementById('Short_Break');
+    this.longBreakBtn = document.getElementById('Long_Break');
+    this.focusInput = document.getElementById('focusTime');
+    this.shortBreakInput = document.getElementById('shortBreak');
+    this.longBreakInput = document.getElementById('longBreak');
+    this.soundSelect = document.getElementById('soundSelect');
+    this.volumeControl = document.getElementById('volume');
+    this.settingsIcon = document.getElementById('PomodoroSettingsIcon');
+    this.settingsWindow = document.getElementById('PomodoroSettings');
+    this.settingsClose = document.getElementById('PomodoroSettingsclose');
+  }
 
-    initElements() {
-        this.timerDisplay = document.getElementById('timer');
-        this.startBtn = document.getElementById('startBtn');
-        this.pauseBtn = document.getElementById('pauseBtn');
-        this.resetBtn = document.getElementById('resetBtn');
-        this.focusBtn = document.getElementById('Focus');
-        this.shortBreakBtn = document.getElementById('Short_Break');
-        this.longBreakBtn = document.getElementById('Long_Break');
-        this.focusInput = document.getElementById('focusTime');
-        this.shortBreakInput = document.getElementById('shortBreak');
-        this.longBreakInput = document.getElementById('longBreak');
-        this.soundSelect = document.getElementById('soundSelect');
-        this.volumeControl = document.getElementById('volume');
-        this.settingsIcon = document.getElementById('PomodoroSettingsIcon');
-        this.settingsWindow = document.getElementById('PomodoroSettings');
-        this.settingsClose = document.getElementById('PomodoroSettingsclose');
-    }
+  bindEvents() {
+    if (this.startBtn)
+        this.startBtn.addEventListener('click', () => this.start());
+    if (this.pauseBtn)
+        this.pauseBtn.addEventListener('click', () => this.pause());
+    if (this.resetBtn)
+        this.resetBtn.addEventListener('click', () => this.reset());
+    if (this.focusBtn)
+        this.focusBtn.addEventListener('click', () => this.setFocus());
+    if (this.shortBreakBtn)
+        this.shortBreakBtn.addEventListener('click', () => this.setShortBreak());
+    if (this.longBreakBtn)
+        this.longBreakBtn.addEventListener('click', () => this.setLongBreak());
+    if (this.focusInput)
+        this.focusInput.addEventListener('input', () => this.updateTimes());
+    if (this.shortBreakInput)
+        this.shortBreakInput.addEventListener('input', () => this.updateTimes());
+    if (this.longBreakInput)
+        this.longBreakInput.addEventListener('input', () => this.updateTimes());
+    if (this.volumeControl)
+        this.volumeControl.addEventListener('input', () => this.updateVolume());
+    if (this.settingsIcon)
+        this.settingsIcon.addEventListener(
+            'click',
+            () => openWindow(this.settingsWindow)
+        );
+    if (this.settingsClose)
+        this.settingsClose.addEventListener(
+            'click',
+            () => this.saveSettings()
+        );
+  }
 
-    bindEvents() {
-        if (this.startBtn)
-            this.startBtn.addEventListener('click', () => this.start());
-        if (this.pauseBtn)
-            this.pauseBtn.addEventListener('click', () => this.pause());
-        if (this.resetBtn)
-            this.resetBtn.addEventListener('click', () => this.reset());
-        if (this.focusBtn)
-            this.focusBtn.addEventListener('click', () => this.setFocus());
-        if (this.shortBreakBtn)
-            this.shortBreakBtn.addEventListener('click', () => this.setShortBreak());
-        if (this.longBreakBtn)
-            this.longBreakBtn.addEventListener('click', () => this.setLongBreak());
-        if (this.focusInput)
-            this.focusInput.addEventListener('input', () => this.updateTimes());
-        if (this.shortBreakInput)
-            this.shortBreakInput.addEventListener('input', () => this.updateTimes());
-        if (this.longBreakInput)
-            this.longBreakInput.addEventListener('input', () => this.updateTimes());
-        if (this.volumeControl)
-            this.volumeControl.addEventListener('input', () => this.updateVolume());
-        if (this.settingsIcon)
-            this.settingsIcon.addEventListener(
-                'click',
-                () => openWindow(this.settingsWindow)
-            );
-        if (this.settingsClose)
-            this.settingsClose.addEventListener(
-                'click',
-                () => this.saveSettings()
-            );
-    }
+  setFocus() {
+    this.pause();
+    this.currentSession = "focus";
+    this.currentTime = this.focusTime;
+    this.updateDisplay();
+  }
 
-    setFocus() {
-        this.pause();
-        this.currentSession = "focus";
-        this.currentTime = this.focusTime;
-        this.updateDisplay();
-    }
+  setShortBreak() {
+    this.pause();
+    this.currentSession = "shortBreak";
+    this.currentTime = this.shortBreak;
+    this.updateDisplay();
+  }
 
-    setShortBreak() {
-        this.pause();
-        this.currentSession = "shortBreak";
-        this.currentTime = this.shortBreak;
-        this.updateDisplay();
-    }
+  setLongBreak() {
+    this.pause();
+    this.currentSession = "longBreak";
+    this.currentTime = this.longBreak;
+    this.updateDisplay();
+  }
 
-    setLongBreak() {
-        this.pause();
-        this.currentSession = "longBreak";
-        this.currentTime = this.longBreak;
-        this.updateDisplay();
-    }
+  updateTimes() {
+    this.focusTime = this.getMinutes(this.focusInput, 25) * 60;
+    this.shortBreak = this.getMinutes(this.shortBreakInput, 5) * 60;
+    this.longBreak = this.getMinutes(this.longBreakInput, 15) * 60;
+    this.saveSettings();
+    this.reset();
+  }
 
-    updateTimes() {
-        this.focusTime = this.getMinutes(this.focusInput, 25) * 60;
-        this.shortBreak = this.getMinutes(this.shortBreakInput, 5) * 60;
-        this.longBreak = this.getMinutes(this.longBreakInput, 15) * 60;
-        this.saveSettings();
-        this.reset();
-    }
+  getMinutes(input, fallback) {
+    if (!input) return fallback;
+    const value = parseInt(input.value, 10);
+    if (!Number.isFinite(value))
+        return fallback;
+    return value;
+  }
 
-    getMinutes(input, fallback) {
-        if (!input) return fallback;
-        const value = parseInt(input.value, 10);
-        if (!Number.isFinite(value))
-            return fallback;
-        return value;
-    }
+  loadSettings() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem('pomodoroSettings')
+        );
 
-    loadSettings() {
-        try {
-            const saved = JSON.parse(
-                localStorage.getItem('pomodoroSettings')
-            );
-
-            if (saved) {
-                if (this.focusInput)
-                    this.focusInput.value = saved.focusTime ?? 25;
-                if (this.shortBreakInput)
-                    this.shortBreakInput.value = saved.shortBreak ?? 5;
-                if (this.longBreakInput)
-                    this.longBreakInput.value = saved.longBreak ?? 15;
-                if (this.soundSelect)
-                    this.soundSelect.value = saved.sound ?? "kitchen";
-                if (this.volumeControl)
-                    this.volumeControl.value = saved.volume ?? 0.5;
-            }
-        } catch (error) {
-            console.warn(error);
+        if (saved) {
+            if (this.focusInput)
+                this.focusInput.value = saved.focusTime ?? 25;
+            if (this.shortBreakInput)
+                this.shortBreakInput.value = saved.shortBreak ?? 5;
+            if (this.longBreakInput)
+                this.longBreakInput.value = saved.longBreak ?? 15;
+            if (this.soundSelect)
+                this.soundSelect.value = saved.sound ?? "kitchen";
+            if (this.volumeControl)
+                this.volumeControl.value = saved.volume ?? 0.5;
         }
-
-        this.focusTime = this.getMinutes(this.focusInput, 25) * 60;
-        this.shortBreak = this.getMinutes(this.shortBreakInput, 5) * 60;
-        this.longBreak = this.getMinutes(this.longBreakInput, 15) * 60;
-
-        this.currentTime = this.focusTime;
+    } catch (error) {
+        console.warn(error);
     }
 
-    saveSettings() {
-        const settings = {
-            focusTime: this.getMinutes(this.focusInput, 25),
-            shortBreak: this.getMinutes(this.shortBreakInput, 5),
-            longBreak: this.getMinutes(this.longBreakInput, 15),
-            sound: this.soundSelect ? this.soundSelect.value : "kitchen",
-            volume: this.volumeControl ? this.volumeControl.value : 0.5
-        };
+    this.focusTime = this.getMinutes(this.focusInput, 25) * 60;
+    this.shortBreak = this.getMinutes(this.shortBreakInput, 5) * 60;
+    this.longBreak = this.getMinutes(this.longBreakInput, 15) * 60;
 
-        localStorage.setItem(
-            'pomodoroSettings',
-            JSON.stringify(settings)
+    this.currentTime = this.focusTime;
+  }
+
+  saveSettings() {
+    const settings = {
+        focusTime: this.getMinutes(this.focusInput, 25),
+        shortBreak: this.getMinutes(this.shortBreakInput, 5),
+        longBreak: this.getMinutes(this.longBreakInput, 15),
+        sound: this.soundSelect ? this.soundSelect.value : "kitchen",
+        volume: this.volumeControl ? this.volumeControl.value : 0.5
+    };
+
+    localStorage.setItem(
+        'pomodoroSettings',
+        JSON.stringify(settings)
+    );
+  }
+
+  start() {
+    if (!this.isRunning) {
+        this.isRunning = true;
+        this.interval = setInterval(
+            () => this.tick(),
+            1000
         );
     }
+  }
 
-    start() {
-        if (!this.isRunning) {
-            this.isRunning = true;
-            this.interval = setInterval(
-                () => this.tick(),
-                1000
-            );
-        }
+  pause() {
+    this.isRunning = false;
+    clearInterval(this.interval);
+  }
+
+  reset() {
+    this.pause();
+
+    if (this.currentSession === "focus") {
+        this.currentTime = this.focusTime;
+    } else if (this.currentSession === "shortBreak") {
+        this.currentTime = this.shortBreak;
+    } else {
+        this.currentTime = this.longBreak;
     }
+    this.updateDisplay();
+  }
 
-    pause() {
-        this.isRunning = false;
-        clearInterval(this.interval);
-    }
+  tick() {
+  if (this.currentTime > 0) {
+      this.currentTime--;
+      this.updateDisplay();
+  }
+  if (this.currentTime === 0) {
+      this.completeSession();
+  }
+  }
 
-    reset() {
-        this.pause();
-
-        if (this.currentSession === "focus") {
-            this.currentTime = this.focusTime;
-        } else if (this.currentSession === "shortBreak") {
-            this.currentTime = this.shortBreak;
-        } else {
-            this.currentTime = this.longBreak;
-        }
-
-        this.updateDisplay();
-    }
-
-    tick() {
-        if (this.currentTime > 0) {
-            this.currentTime--;
-
-            this.updateDisplay();
-        } else {
-            this.completeSession();
-        }
-    }
-
-    playNotification() {
-
+  playNotification() {
     if (!this.soundSelect) return;
     const selectedSound = this.soundSelect.value;
     const sound = this.sounds[selectedSound];
     if (sound) {
-        sound.pause();
+        setTimeout(() => { sound.pause(); sound.currentTime = 0; }, 10000);
         sound.currentTime = 0;
         sound.volume = this.volumeControl.value;
         sound.play();
     }
-}
+  }
 
-    completeSession() {
-        this.pause();
+  completeSession() {
+    this.pause();
 
-        this.playNotification();
+    this.playNotification();
 
-        if (this.currentSession === "focus") {
+    if (this.currentSession === "focus") {
 
-            this.sessionCount++;
+        this.sessionCount++;
 
-            if (this.sessionCount % 4 === 0) {
-                this.currentSession = "longBreak";
-                this.currentTime = this.longBreak;
-            } else {
-                this.currentSession = "shortBreak";
-                this.currentTime = this.shortBreak;
-            }
-
+        if (this.sessionCount % 4 === 0) {
+            this.currentSession = "longBreak";
+            this.currentTime = this.longBreak;
         } else {
-            this.currentSession = "focus";
-            this.currentTime = this.focusTime;
+            this.currentSession = "shortBreak";
+            this.currentTime = this.shortBreak;
         }
 
-        this.updateDisplay();
+    } else {
+        this.currentSession = "focus";
+        this.currentTime = this.focusTime;
     }
 
-    updateVolume() {
-        const volume = this.volumeControl.value;
+    this.updateDisplay();
+  }
 
-        Object.values(this.sounds).forEach(sound => {
-            sound.volume = volume;
-        });
+  updateVolume() {
+    const volume = this.volumeControl.value;
 
-        this.saveSettings();
-    }
+    Object.values(this.sounds).forEach(sound => {
+        sound.volume = volume;
+    });
 
-    updateDisplay() {
+    this.saveSettings();
+  }
+
+  updateDisplay() {
     if (!this.timerDisplay) return;
     const minutes = Math.floor(this.currentTime / 60);
     const seconds = this.currentTime % 60;
-    this.timerDisplay.textContent =
-        `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+    this.timerDisplay.textContent =`${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+  }
 }
-}
+
+const pomodoroTimer = new PomodoroTimer();
