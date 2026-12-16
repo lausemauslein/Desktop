@@ -51,6 +51,11 @@
         <p class="app-text">Pomodoro <br> Timer</p>
     </div>
 
+    <div id="playlistIcon" class="app-icon">
+        <img class="selected-img" src="playlist.png" alt="Music Note" style="background-color: white;">
+        <p class="app-text">Music</p>
+    </div>
+
   </div>
 
   <!-- Welcome Window -->
@@ -202,78 +207,107 @@
     </div>
   </div>
 
-    <div class="window" id="pomodoro" style="display: none;">
-      <div class="windowheader" id="pomodoroheader">
-        <div class="closebutton" id="pomodoroclose">X</div>
-      </div>
+<div class="window" id="pomodoro" style="display: none;">
+  <div class="windowheader" id="pomodoroheader">
+    <div class="closebutton" id="pomodoroclose">X</div>
+  </div>
 
-      <div class="window-content pomodoro">
-        <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-          <h1>Pomodoro Timer</h1>
-          <div id="PomodoroSettingsIcon" style="cursor: pointer;">
-            <img class="selected-img" src="gear.png" alt="gear Icon">
-          </div>
-        </div>
-
-        <div class="session">
-          <button id="Focus">Pomodoro</button>
-          <button id="Short_Break">Short Break</button>
-          <button id="Long_Break">Long Break</button>
-        </div>
-
-        <div class="timer-display">
-          <span id="timer">25:00</span>
-        </div>
-
-        <div class="controls">
-          <button id="startBtn">Start</button>
-          <button id="pauseBtn">Pause</button>
-          <button id="resetBtn">Reset</button>
-        </div>
+  <div class="window-content pomodoro">
+    <div class="Heading">
+      <h2>Pomodoro Timer</h2>
+      <div id="PomodoroSettingsIcon" style="cursor: pointer;">
+        <img class="selected-img" src="gear.png" alt="gear Icon">
       </div>
     </div>
 
-    <div class="window" id="PomodoroSettings" style="display: none;">
-      <div class="windowheader" id="PomodoroSettingsheader">
-        <div class="closebutton" id="PomodoroSettingsclose">X</div>
+    <div class="session">
+      <button id="Focus">Pomodoro</button>
+      <button id="Short_Break">Short Break</button>
+      <button id="Long_Break">Long Break</button>
+    </div>
+
+    <div class="timer-display">
+      <span id="timer">25:00</span>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn">Start</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="window" id="PomodoroSettings" style="display: none;">
+  <div class="windowheader" id="PomodoroSettingsheader">
+    <div class="closebutton" id="PomodoroSettingsclose">X</div>
+  </div>
+
+  <div class="window-content PomodoroSettings">
+    <div class="set_info_pomodoro">          
+      <div class="time-settings">
+          <div>
+            <label>Focus (min):</label>
+            <input type="number" id="focusTime" min="1" max="60" value="25">
+          </div>
+          <div>
+            <label>Short Break (min):</label>
+            <input type="number" id="shortBreak" min="1" max="30" value="5">
+          </div>
+          <div>
+            <label>Long Break (min):</label>
+            <input type="number" id="longBreak" min="1" max="60" value="15">
+          </div>
       </div>
 
-      <div class="window-content PomodoroSettings">
-
-        <div class="set_info_pomodoro">
-          
-          <div class="time-settings">
-              <div>
-                <label>Focus (min):</label>
-                <input type="number" id="focusTime" min="1" max="60" value="25">
-              </div>
-              <div>
-                <label>Short Break (min):</label>
-                <input type="number" id="shortBreak" min="1" max="30" value="5">
-              </div>
-              <div>
-                <label>Long Break (min):</label>
-                <input type="number" id="longBreak" min="1" max="60" value="15">
-              </div>
-          </div>
-
-          <div class="soundscapes">
-            <h3>Soundscapes</h3>
-            <select id="soundSelect">
-              <option value="kitchen">Kitchen</option>
-              <option value="bell">Bell</option>
-              <option value="bird">Bird</option>
-              <option value="digital">Digital</option>
-              <option value="wood">Surprise</option>
-            </select>
-            <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
-          </div>
-          
-        </div>
+      <div class="soundscapes">
+        <h3>Soundscapes</h3>
+        <select id="soundSelect">
+          <option value="kitchen">Kitchen</option>
+          <option value="bell">Bell</option>
+          <option value="bird">Bird</option>
+          <option value="digital">Digital</option>
+          <option value="wood">Surprise</option>
+          <option value="none">None</option>
+        </select>
+        <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
       </div>
+      
+    </div>
+  </div>
       
 
   </div>
+
+  <div class="window" id="playlist" style="display: none;">
+    <div class="windowheader" id="playlistheader">
+      <div class="closebutton" id="playlistclose">X</div>
+    </div>
+
+    <div class="window-content To__do__List">
+      <h2>Music Playlists</h2>
+      <div class="music_player">
+        <nav>
+          <div class="circle"><img src="back.png" alt="arrowhead left"></div>
+          <div class="circle"><img src="menu.png" alt="3 lines ontop of eachother with space as a menu icon"></div>         
+        </nav>
+        <img class="song-img" src="Music Media/">
+        <h1>Song Title</h1>
+        <p>Artist</p>
+
+        <audio>
+          <source src="Music Media/" type="audio/mpeg" id="song">
+        </audio>
+        <input type="range" value="0" id="progress">
+        <div class="music_control">
+          <img src="bavkward.png" alt="backward button" id="backward">
+          <div onclick="playPause()"><img src="play.png" alt="play button" id="ctrlicon"></div>
+          <img src="forward.png" alt="forward button" id="forward">
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="main.js" defer></script>
   <script src="map.js" defer></script>
 </body>
