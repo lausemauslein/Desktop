@@ -4,6 +4,7 @@
   --fake_black:#1d3f49;
   --light_white:#ffffffb2;
   --blue_two:#aad8fd;
+  --blue_two_hover:#8dcafc;
   --light_gray:#8d9fb8;
   --dark_blue:#4277b3;
 }
@@ -596,88 +597,177 @@ iframe{
 }
 
 /* Music Player */
+
+.playlist{
+  max-height: 65vh;
+  overflow: scroll;
+  scrollbar-width: none;
+}
+
 .music_player{
   background:var(--head_blue);
+  border-radius: 3vh;
   text-align: center;
   width: 40vh;
   padding: 0 2.5vh 3.5vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.music_player nav{
+.music_player.active .cover_image{
+  transform: scale(0.251);
+  left: 2.3vh;
+  top: 0.6vh;
+  border-radius: 2vh;
+}
+
+.music_player.active .top{
+  color: var(--fake_black);
+}
+
+
+.music_player.active .player_body{
+  height: 47vh;
+  left: 0;
+  top: 18vh;
+}
+
+.top{
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 2vh;
-  margin-bottom: 2vh;
-  padding: 1vh;
+  width: 90%;
+  padding-top: 2vh;
+  margin:0;
+  z-index: 100;
+  color:white;
+  position: absolute;
 }
 
-.circle img{
-  width: 5vh;
+.cover_image{
+  width: 100%;
+  height: 30vh;
+  top: 0;
+  bottom: 0;
+  background: url(city.jpg) no-repeat;
+  background-position: center;
+  transform-origin: 0% 0%;
+  z-index: 99;  
+  border-radius: 3vh 3vh 0 0 ;
+  position: absolute;
+}
+
+.player_body{
+  top: 36vh;
+  left:0;
+  height: 28.6vh;
+  width: 100%;
+  background-color: var(--blue_two);
+  transition: all 0.3s;
+}
+
+.list_wrapper{
+  margin-top: 4vh;
+  padding: 0;
+  height: 42vh;
+  width: 112.2%;
+  overflow: auto;
+  top: 38.7vh;
+  transform-origin:0% 0%;
+  transition: all 0.3s;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.1);
+}
+
+.music_player.active .list_wrapper{
+  top: 18.2vh;
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.list{
+  width: 100%;  
+  border-spacing: 0px 2px;
+}
+
+.list tr{
   height: 5vh;
+  text-align: center;
+  background-color: var(--blue_two);
+  text-indent: 8px;
+  transform-origin: 0% 50%;
 }
 
-.music_player h1{
-  font-size: 4.8vh;
-  font-weight: 400;
-  color: var(--fake_black);
-  margin-top: 2vh;
-  width:39vh ;
-}
-
-.music_player p{
-  font-size: 2.8vh;
-  color: var(--fake_black);
-  width:39vh ;
-}
-
-.song-img{
-  max-width: 39vh;
-}
-
-.music_player audio{
-  width:39vh ;
-}
-
-#progress{
-  appearance: none;
-  background: var(--blue_two);
-  width:39vh ;
-  height: 1.6vh;
-  border-radius: 0.4vh;
+.list tr:hover{
+  background-color: var(--blue_two_hover);
   cursor: pointer;
-  margin: 4vh 0;
-  
 }
 
-#progress::-webkit-slider-thumb{
-  appearance: none;
-  background: var(--dark_blue);
-  width: 3vh;
-  height: 3vh;
-  border-radius: 50%;
-  border: 0.8vh solid var(--dark_blue);
+.list .title{
+  width: 21.5vh;
+  text-align: left;
+  text-indent: 15px;
+  transition: all 0.3s;
+  font-size: 2.4vh;
 }
 
-.music_control{
+.list .length{
+  font-size: 2.4vh;
+}
+
+.current_song_title{
+  position: absolute;
+  right: 2.3vh;
+  font-size: 1.5vh;
+  bottom: -60vh;
+  transition: all 0.3s;
+}
+
+.information_song{
+  left: 50%;
+  top: 48vh;
+  transform: translateX(-50%);
+  text-align: center;
+  transition: all 0.3s;
+  position: absolute;
+}
+
+.information_song h2{
+  font-size: 3vh;
+  margin-bottom: 0.5vh;
+}
+
+.information_song h3{
+  font-size: 1vh;
+  color: var(--light_gray);
+}
+
+.music_player.active .info{
+  top: 6.6vh;
+  left: 12.6vh;
+  text-align: left;
+  transform: translateX(0);
+  color: var(--fake_black);
+}
+
+.control_music{
   display: flex;
+  gap: 2vh;
   justify-content: center;
   align-items: center;
+  font: 2.6vh;
+  width: 100%;
+  height: 3.5vh;
+  bottom: 65vh;
+  z-index: 10;
+  transition:all 0.3s;
+  position: absolute;
 }
 
-.music_control img{
-  width: 6vh;
-  height: 6vh;
-  margin: 2vh;
-  background: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.music_control img:nth-child(2){
-  transform: scale(1.5);
-  background: none;
+.control_music #playpause{
+  font-size: 4vh;
 }
