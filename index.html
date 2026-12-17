@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet-providers@latest/leaflet-providers.js"></script>
+  <script src="https://kit.fontawesome.com/d5dfaa11bc.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -284,27 +285,73 @@
       <div class="closebutton" id="playlistclose">X</div>
     </div>
 
-    <div class="window-content To__do__List">
-      <h2>Music Playlists</h2>
+    <div class="window-content playlist">
       <div class="music_player">
-        <nav>
-          <div class="circle"><img src="back.png" alt="arrowhead left"></div>
-          <div class="circle"><img src="menu.png" alt="3 lines ontop of eachother with space as a menu icon"></div>         
-        </nav>
-        <img class="song-img" src="Music Media/">
-        <h1>Song Title</h1>
-        <p>Artist</p>
+        <div class="top">
+          <i class="fa-solid fa-bars"></i>          
+          <i class="fa-solid fa-magnifying-glass"></i>         
+        </div>
 
-        <audio>
-          <source src="Music Media/" type="audio/mpeg" id="song">
-        </audio>
-        <input type="range" value="0" id="progress">
-        <div class="music_control">
-          <img src="bavkward.png" alt="backward button" id="backward">
-          <div onclick="playPause()"><img src="play.png" alt="play button" id="ctrlicon"></div>
-          <img src="forward.png" alt="forward button" id="forward">
+        <div class="cover_image"></div>
+        <div class="player_body"></div>
+        <div class="list_wrapper">
+          <table class="list" id="playlistA">
+            <tr class="song">
+              <td class="no">
+                <h5>1</h5>
+              </td>
+              <td class="title">
+                <h5>50ng Title</h5>
+              </td>
+              <td class="length">
+                <h5>2:03</h5>
+              </td>
+              <td>
+                <i style="margin-right: 1vh;" class="fas fa-heart"></i>
+              </td>
+            </tr>
+            <tr class="song">
+              <td class="no">
+                <h5>1</h5>
+              </td>
+              <td class="title">
+                <h5>50ng Title</h5>
+              </td>
+              <td class="length">
+                <h5>2:03</h5>
+              </td>
+              <td>
+                <i style="margin-right: 1vh;" class="fas fa-heart"></i>
+              </td>
+            </tr>
+            <tr class="song">
+              <td class="no">
+                <h5>1</h5>
+              </td>
+              <td class="title">
+                <h5>50ng Title</h5>
+              </td>
+              <td class="length">
+                <h5>2:03</h5>
+              </td>
+              <td>
+                <i style="margin-right: 1vh;" class="fas fa-heart"></i>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="information_song">
+          <h2>song title</h2>
+          <h3>artist</h3>
+        </div>
+        <p class="current_song_title">song title</p>
+        <div class="control_music">
+          <i class="fas fa-backward" id="prev"></i>
+          <i class="fas fa-play" id="playpause"></i>
+          <i class="fas fa-forward" id="next"></i>
         </div>
       </div>
+
     </div>
   </div>
 
