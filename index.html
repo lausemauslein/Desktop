@@ -53,7 +53,7 @@
     </div>
 
     <div id="playlistIcon" class="app-icon">
-        <img class="selected-img" src="playlist.png" alt="Music Note" style="background-color: white;">
+        <img class="selected-img" src="play.png" alt="Music Note" style="background-color: white;">
         <p class="app-text">Music</p>
     </div>
 
@@ -140,7 +140,7 @@
             <input type="text" name="show_numbers">
           </div>
           <div>
-            <input data-key="c" type="button" value="AC" onclick="show_numbers.value = '' ">
+            <input data-key="Escape" type="button" value="AC" onclick="show_numbers.value = '' ">
             <input data-key="Backspace" type="button" value="DE" onclick="show_numbers.value = show_numbers.value.toString().slice(0,-1)">
             <input data-key="." type="button" value="." onclick="show_numbers.value += '.' ">
             <input data-key="/" type="button" value="/" onclick="show_numbers.value += '/' ">
@@ -168,9 +168,9 @@
           </div>
 
           <div>
-            <input data-key="s" type="button" value="??">
+            <input data-key="n" type="button" value="±" onclick="toggleCalculatorSign()">
             <input data-key="0" type="button" value="0" onclick="show_numbers.value += '0' ">
-            <input data-key="Enter" data-key="=" type="button" value="="class="equal" onclick="show_numbers.value = eval(show_numbers.value)" >
+            <input data-key="Enter" type="button" value="=" class="equal" onclick="calculateExpression()">
           </div>
 
         </form>
@@ -200,11 +200,7 @@
         <input type="text" name="Project_Name" spellcheck="false" placeholder="Project Name">
         <button>Create &#129668</button>
       </div>
-       <ul id="projects">
-        <li class="projectWindow">Task 1</li>
-        <li>Task 2</li>
-        <li>Task 3</li>
-      </ul>
+       <ul id="projects"></ul>
     </div>
   </div>
 
@@ -288,7 +284,7 @@
     <div class="window-content playlist">
       <div class="music_player">
         <div class="top">
-          <i class="fa-solid fa-bars"></i>          
+          <button type="button" class="menu-btn" aria-label="Toggle playlist">&#9776;</button>
           <i class="fa-solid fa-magnifying-glass"></i>         
         </div>
 
@@ -296,59 +292,33 @@
         <div class="player_body"></div>
         <div class="list_wrapper">
           <table class="list" id="playlistA">
-            <tr class="song">
-              <td class="no">
-                <h5>1</h5>
-              </td>
-              <td class="title">
-                <h5>50ng Title</h5>
-              </td>
-              <td class="length">
-                <h5>2:03</h5>
-              </td>
-              <td>
-                <i style="margin-right: 1vh;" class="fas fa-heart"></i>
-              </td>
-            </tr>
-            <tr class="song">
-              <td class="no">
-                <h5>1</h5>
-              </td>
-              <td class="title">
-                <h5>50ng Title</h5>
-              </td>
-              <td class="length">
-                <h5>2:03</h5>
-              </td>
-              <td>
-                <i style="margin-right: 1vh;" class="fas fa-heart"></i>
-              </td>
-            </tr>
-            <tr class="song">
-              <td class="no">
-                <h5>1</h5>
-              </td>
-              <td class="title">
-                <h5>50ng Title</h5>
-              </td>
-              <td class="length">
-                <h5>2:03</h5>
-              </td>
-              <td>
-                <i style="margin-right: 1vh;" class="fas fa-heart"></i>
-              </td>
-            </tr>
           </table>
         </div>
+
+        <div class="bar">
+          <div class="dot"></div>
+          <div class="time">
+            <h5 class="current-time">0:00</h5>
+            <h5 class="duration">0:00</h5>
+          </div>
+        </div>
+
         <div class="information_song">
           <h2>song title</h2>
           <h3>artist</h3>
         </div>
         <p class="current_song_title">song title</p>
         <div class="control_music">
-          <i class="fas fa-backward" id="prev"></i>
-          <i class="fas fa-play" id="playpause"></i>
-          <i class="fas fa-forward" id="next"></i>
+          <button type="button" id="prev" aria-label="Previous track">&#9664;&#9664;</button>
+          <button type="button" id="playpause" aria-label="Play">&#9654;</button>
+          <button type="button" id="next" aria-label="Next track">&#9654;&#9654;</button>
+        </div>
+        <div class="more_controls">
+          <button type="button" id="current-favorite" aria-label="Favorite track">&#9825;</button>
+          <button type="button" id="shuffle" aria-label="Toggle shuffle" aria-pressed="false">&#8645;</button>
+          <button type="button" id="repeat" aria-label="Toggle repeat" aria-pressed="false">&#8635;</button>
+          <button type="button" id="options" aria-label="Options">&#9881;</button>
+
         </div>
       </div>
 
