@@ -447,6 +447,15 @@ form input.equal{
   margin-left: 1vh;
 }
 
+.Crochet_Window ul li.checked{
+  color: rgba(0, 0, 0, 0.5);
+  text-decoration: line-through;
+}
+
+.Crochet_Window ul li.checked::after{
+  background-color: var(--blue_two);
+}
+
 .Crochet_Window ul li span{
   position: absolute;
   right: 1vh;
@@ -608,8 +617,11 @@ iframe{
   background:var(--head_blue);
   border-radius: 3vh;
   text-align: center;
+  height: 65vh;
   width: 40vh;
   padding: 0 2.5vh 3.5vh;
+  box-sizing: border-box;
+  overflow: hidden;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -646,6 +658,15 @@ iframe{
   position: absolute;
 }
 
+.top .menu-btn{
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 .cover_image{
   width: 100%;
   height: 30vh;
@@ -660,6 +681,7 @@ iframe{
 }
 
 .player_body{
+  position: absolute;
   top: 36vh;
   left:0;
   height: 28.6vh;
@@ -669,7 +691,9 @@ iframe{
 }
 
 .list_wrapper{
-  margin-top: 4vh;
+  position: absolute;
+  left: 0;
+  margin: 0;
   padding: 0;
   height: 42vh;
   width: 112.2%;
@@ -684,6 +708,9 @@ iframe{
 
 .music_player.active .list_wrapper{
   top: 18.2vh;
+  bottom: 8vh;
+  height: auto;
+  width: 100%;
   opacity: 1;
   visibility: visible;
   transform: scale(1);
@@ -727,6 +754,10 @@ iframe{
   transition: all 0.3s;
 }
 
+.music_player.active .current_song_title{
+  bottom: -10vh;
+}
+
 .information_song{
   left: 50%;
   top: 48vh;
@@ -746,7 +777,7 @@ iframe{
   color: var(--light_gray);
 }
 
-.music_player.active .info{
+.music_player.active .information_song{
   top: 6.6vh;
   left: 12.6vh;
   text-align: left;
@@ -755,19 +786,109 @@ iframe{
 }
 
 .control_music{
+  position: absolute;
   display: flex;
   gap: 2vh;
   justify-content: center;
   align-items: center;
-  font: 2.6vh;
+  font-size: 2.6vh;
   width: 100%;
   height: 3.5vh;
-  bottom: 65vh;
+  bottom: 5.5vh;
+  left: 0;
   z-index: 10;
   transition:all 0.3s;
-  position: absolute;
+  color: white;
 }
 
 .control_music #playpause{
   font-size: 4vh;
+}
+
+.control_music button, .more_controls button, .playlist-favorite{
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.more_controls button.active, .playlist-favorite:hover{
+  color: var(--dark_blue);
+}
+
+.music_player.active .control_music{
+  position: absolute;
+  width: 100%;
+  bottom: 5.5vh;
+  left: 0;
+  transform: none;
+}
+
+.more_controls{
+  color: gray;
+  font-size: 1.5vh;
+  height: 4.5vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2vh;
+  position: absolute;
+  bottom: 0.5vh;
+  left: 0;
+  z-index: 20;
+  transition: all 0.3s;
+  box-sizing: border-box;
+}
+
+.music_player.active .more_controls{
+  bottom: 0.5vh;
+}
+
+.bar {
+  position: absolute;
+  width: 90%;
+  height: 0.2vh;
+  top: 58vh;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  background-color: white;
+  transition: all 0.3s;
+}
+
+.music_player.active .bar{
+  top: 11.9vh;
+  left: 12.6vh;
+  color: black;
+  background-color: black;
+  transform: scale(0.6875);
+}
+
+.bar .dot{
+  width: 1vh;
+  height: 1vh;
+  border-radius: 50%;
+  background-color: var(--blue_two);  
+  position: absolute;
+  top: -0.4vh;
+  left: 0;
+  user-select: none;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+.bar .time{
+  width: 100%;
+  position: absolute;
+  top: -2vh;
+  left: 0;
+  user-select: none;
+  font-size: 1vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s;
 }
