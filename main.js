@@ -176,10 +176,10 @@ function addTask() {
     alert("Please enter a task");
   } else {
     let li = document.createElement("li");
-    li.innerHTML = inputBox.value;
+    li.textContent = inputBox.value;
     listContainter.appendChild(li);
     let span = document.createElement("span");
-    span.innerHTML = "\u00d7";
+    span.textContent = "\u00d7";
     li.appendChild(span);
   }
   inputBox.value = "";
@@ -205,41 +205,48 @@ const weatherIcon = document.querySelector(".weather_icon")
 const inputLocation = searchBox;
 
 async function checkWeather(city){
-  const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+  const errorDisplay = document.querySelector(".error");
+  const weatherDisplay = document.querySelector(".weather_display");
+  const location = city.trim();
 
-  if(response.status == 404){
-    document.querySelector(".error").style.display = "flex";
-    document.querySelector(".weather_display").style.display = "none";
-  }else{
-    var data = await response.json();
-
-    document.querySelector(".city").innerHTML = data.name;
-    document.querySelector(".temperature").innerHTML = Math.round(data.main.temp) + "°C";
-    document.querySelector(".humidity_text").innerHTML = data.main.humidity + "%";
-    document.querySelector(".wind_text").innerHTML = data.wind.speed + " km/h";
-
-    if(data.weather[0].main == "Clouds"){
-      weatherIcon.src = "cloudy.png";
-    } else if(data.weather[0].main == "Clear"){
-      weatherIcon.src = "clear.png";
-    } else if(data.weather[0].main == "Rain"){
-      weatherIcon.src = "rain.png";
-    } else if(data.weather[0].main == "Drizzle"){
-      weatherIcon.src = "rain.png";
-    } else if(data.weather[0].main == "Mist"){
-      weatherIcon.src = "misty.png";
-    } else if(data.weather[0].main == "Snow"){
-      weatherIcon.src = "snow.png"
-    } else{
-      weatherIcon = data.weather[0].main
-    }
-
-    document.querySelector(".weather_display").style.display = "flex";
-    document.querySelector(".error").style.display = "none";
+  if (!location) {
+    errorDisplay.style.display = "flex";
+    weatherDisplay.style.display = "none";
+    return;
   }
 
-  if (inputLocation) inputLocation.value = "";
+  try {
+    const response = await fetch(apiUrl + encodeURIComponent(location) + `&appid=${apiKey}`);
+    if (!response.ok) {
+      throw new Error(`Weather request failed (${response.status})`);
+    }
 
+    const data = await response.json();
+    document.querySelector(".city").textContent = data.name;
+    document.querySelector(".temperature").textContent = Math.round(data.main.temp) + "°C";
+    document.querySelector(".humidity_text").textContent = data.main.humidity + "%";
+    document.querySelector(".wind_text").textContent = data.wind.speed + " km/h";
+
+    const iconByCondition = {
+      Clouds: "cloudy.png",
+      Clear: "clear.png",
+      Rain: "rain.png",
+      Drizzle: "rain.png",
+      Mist: "mist.png",
+      Haze: "mist.png",
+      Fog: "mist.png",
+      Snow: "snow.png"
+    };
+    weatherIcon.src = iconByCondition[data.weather[0].main] || "mist.png";
+    weatherDisplay.style.display = "flex";
+    errorDisplay.style.display = "none";
+  } catch (error) {
+    console.error("Weather lookup failed:", error);
+    errorDisplay.style.display = "flex";
+    weatherDisplay.style.display = "none";
+  } finally {
+    if (inputLocation) inputLocation.value = "";
+  }
 }
 
 if (searchBtn && searchBox) {
@@ -256,15 +263,100 @@ if (searchBtn && searchBox) {
 
 /* Calculator */
 document.addEventListener("keydown", (event) => {
-    let pressedKey = event.key;
+  const calculatorWindow = document.querySelector("#calculator");
+  const calculatorDisplay = document.querySelector('.calc_display input');
+  if (!calculatorWindow || calculatorWindow.style.display === "none") return;
+  if (event.target instanceof HTMLInputElement && event.target !== calculatorDisplay) return;
 
-    const Buttonies = document.querySelector(`[data-key="${pressedKey}"]`)
-
-    if (Buttonies) {
-        event.preventDefault();
-        Buttonies.click();
+  if (event.target === calculatorDisplay) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      calculateExpression();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      calculatorDisplay.value = "";
     }
+    return;
+  }
+
+  const button = Array.from(document.querySelectorAll("[data-key]"))
+    .find((candidate) => candidate.dataset.key === event.key);
+  if (button) {
+    event.preventDefault();
+    button.click();
+  }
 })
+
+function calculateExpression() {
+  const display = document.querySelector('.calc_display input');
+  if (!display || !display.value.trim()) return;
+
+  const expression = display.value;
+  if (!/^[\d+\-*/().\s]+$/.test(expression)) {
+    display.value = "Error";
+    return;
+  }
+
+  try {
+    const result = Function(`"use strict"; return (${expression})`)();
+    display.value = Number.isFinite(result) ? String(result) : "Error";
+  } catch {
+    display.value = "Error";
+  }
+}
+
+function toggleCalculatorSign() {
+  const display = document.querySelector('.calc_display input');
+  if (!display) return;
+
+  const match = display.value.match(/(\d*\.?\d+)$/);
+  if (!match) return;
+
+  const start = match.index;
+  const hasMinus = start > 0 && display.value[start - 1] === "-";
+  display.value = display.value.slice(0, hasMinus ? start - 1 : start) +
+    (hasMinus ? "" : "-") + match[0];
+}
+
+/* Crochet Tracker */
+const projectInput = document.querySelector(".create input");
+const projectList = document.querySelector("#projects");
+const createProjectButton = document.querySelector(".create button");
+
+function createProject() {
+  if (!projectInput || !projectList) return;
+  const name = projectInput.value.trim();
+  if (!name) {
+    alert("Please enter a project name");
+    return;
+  }
+
+  const project = document.createElement("li");
+  project.textContent = name;
+  const removeButton = document.createElement("span");
+  removeButton.textContent = "\u00d7";
+  project.appendChild(removeButton);
+  projectList.appendChild(project);
+  projectInput.value = "";
+}
+
+if (createProjectButton) {
+  createProjectButton.addEventListener("click", createProject);
+}
+if (projectInput) {
+  projectInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") createProject();
+  });
+}
+if (projectList) {
+  projectList.addEventListener("click", (event) => {
+    if (event.target.tagName === "LI") {
+      event.target.classList.toggle("checked");
+    } else if (event.target.tagName === "SPAN") {
+      event.target.parentElement.remove();
+    }
+  });
+}
 
 /* Pomodoro Timer */
 class PomodoroTimer {
@@ -518,33 +610,229 @@ class PomodoroTimer {
 const pomodoroTimer = new PomodoroTimer();
 
 /* Music Player */
-let progress = document.getElementById("progress");
-let song = document.getElementById("song");
-let ctrlIcon = document.getElementById("ctrlicon");
+const menuBtn = document.querySelector(".menu-btn");
+const container = document.querySelector(".music_player");
+const progressBar = document.querySelector(".bar");
+const progressDot = document.querySelector(".dot");
+const currentTimeEl = document.querySelector(".current-time");
+const DurationEl = document.querySelector(".duration");
 
-song.onloadedmetadata = function(){
-  progress.max = song.ondurationchange;
-  progress.value = song.currentTime;
+if (menuBtn && container) {
+  menuBtn.addEventListener("click", () => {
+    container.classList.toggle("active");
+  });
 }
 
-function playPause(){
-  if(crtrlIcon.src = "pause.png"){
-    song.pause();
-    ctrlIcon.src = "play.png";
-  }else{
-    song.play();
-    ctrlIcon.src = "pause.png";
+let playing = false;
+let currentSong = 0;
+let shuffleEnabled = false;
+let repeatEnabled = false;
+let favourites = [];
+let audio = new Audio();
+
+const songs = [
+  {
+    title:"Lea Fruehbeiss Podcast",
+    artist:"Lea Fruehbeiss",
+    img_src:"city.jpg",
+    src:"Music Media/Lea_Fruehbeiss_Podcast.mp3",
+  }
+];
+
+const playlistContainer = document.querySelector("#playlistA");
+const inforWrapper = document.querySelector(".information_song");
+const coverImage = document.querySelector(".cover_image");
+const currentSongTitle = document.querySelector(".current_song_title");
+const currentFavorite = document.querySelector("#current-favorite");
+const playPauseBtn = document.querySelector("#playpause");
+const nextBtn = document.querySelector("#next");
+const prevBtn = document.querySelector("#prev");
+const shuffleBtn = document.querySelector("#shuffle");
+const repeatBtn = document.querySelector("#repeat");
+
+function updatePlaylist() {
+  if (!playlistContainer) return;
+  playlistContainer.replaceChildren();
+
+  songs.forEach((song, index) => {
+    const tr = document.createElement("tr");
+    tr.classList.add("song");
+    const numberCell = document.createElement("td");
+    numberCell.className = "no";
+    numberCell.textContent = String(index + 1);
+    const titleCell = document.createElement("td");
+    titleCell.className = "title";
+    titleCell.textContent = song.title;
+    const lengthCell = document.createElement("td");
+    lengthCell.className = "length";
+    lengthCell.textContent = "--:--";
+    const favoriteCell = document.createElement("td");
+    const favoriteButton = document.createElement("button");
+    favoriteButton.type = "button";
+    favoriteButton.className = "playlist-favorite";
+    favoriteButton.setAttribute("aria-label", "Toggle favorite");
+    favoriteButton.textContent = favourites.includes(index) ? "\u2665" : "\u2661";
+    favoriteCell.appendChild(favoriteButton);
+    tr.append(numberCell, titleCell, lengthCell, favoriteCell);
+    tr.addEventListener("click", (event) => {
+      if (event.target.closest(".playlist-favorite")) {
+        toggleFavorite(index);
+      } else {
+        loadSong(index);
+        playSong();
+      }
+    });
+    playlistContainer.appendChild(tr);
+  });
+}
+
+function formatTime(time) {
+  const minutes = Math.floor(time / 60);
+  const seconds = Math.floor(time % 60);
+  return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`;
+}
+
+function loadSong(num) {
+  currentSong = num;
+  if (inforWrapper) {
+    inforWrapper.replaceChildren();
+    const title = document.createElement("h2");
+    title.textContent = songs[num].title;
+    const artist = document.createElement("h3");
+    artist.textContent = songs[num].artist;
+    inforWrapper.append(title, artist);
+  }
+  if (currentSongTitle) currentSongTitle.textContent = songs[num].title;
+  if (coverImage) coverImage.style.backgroundImage = `url("${songs[num].img_src}")`;
+  audio.src = songs[num].src;
+  if (currentFavorite) {
+    const favorite = favourites.includes(num);
+    currentFavorite.textContent = favorite ? "\u2665" : "\u2661";
+    currentFavorite.classList.toggle("active", favorite);
+  }
+  updatePlaylist();
+}
+
+function updatePlaybackButton() {
+  if (!playPauseBtn) return;
+  playPauseBtn.textContent = playing ? "\u275A\u275A" : "\u25B6";
+  playPauseBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+}
+
+function playSong() {
+  audio.play().then(() => {
+    playing = true;
+    updatePlaybackButton();
+  }).catch((error) => {
+    playing = false;
+    updatePlaybackButton();
+    console.error("Music playback failed:", error);
+  });
+}
+
+function toggleFavorite(index) {
+  if (favourites.includes(index)) {
+    favourites = favourites.filter((favorite) => favorite !== index);
+  } else {
+    favourites.push(index);
+  }
+  updatePlaylist();
+  if (currentSong === index && currentFavorite) {
+    const favorite = favourites.includes(index);
+    currentFavorite.textContent = favorite ? "\u2665" : "\u2661";
+    currentFavorite.classList.toggle("active", favorite);
   }
 }
 
-if(song.play()){
-  setInterval(()=>{
-    progress.value = song.currentTime;
-  },500);
+function playNextSong(direction) {
+  const step = shuffleEnabled ? Math.ceil(Math.random() * (songs.length - 1)) : 1;
+  currentSong = (currentSong + direction * step + songs.length) % songs.length;
+  loadSong(currentSong);
+  playSong();
 }
 
-progress.onchange = function(){
-  song.play();
-  song.currentTime = progress.value;
-  ctrlIcon.src = "pause.png"
+if (playPauseBtn) {
+  playPauseBtn.addEventListener("click", () => {
+    if (playing) audio.pause();
+    else playSong();
+  });
 }
+if (nextBtn) nextBtn.addEventListener("click", () => playNextSong(1));
+if (prevBtn) prevBtn.addEventListener("click", () => playNextSong(-1));
+if (currentFavorite) {
+  currentFavorite.addEventListener("click", () => toggleFavorite(currentSong));
+}
+if (shuffleBtn) {
+  shuffleBtn.addEventListener("click", () => {
+    shuffleEnabled = !shuffleEnabled;
+    shuffleBtn.setAttribute("aria-pressed", String(shuffleEnabled));
+    shuffleBtn.classList.toggle("active", shuffleEnabled);
+  });
+}
+if (repeatBtn) {
+  repeatBtn.addEventListener("click", () => {
+    repeatEnabled = !repeatEnabled;
+    audio.loop = repeatEnabled;
+    repeatBtn.setAttribute("aria-pressed", String(repeatEnabled));
+    repeatBtn.classList.toggle("active", repeatEnabled);
+  });
+}
+audio.addEventListener("play", () => {
+  playing = true;
+  updatePlaybackButton();
+});
+audio.addEventListener("pause", () => {
+  playing = false;
+  updatePlaybackButton();
+});
+audio.addEventListener("loadedmetadata", () => {
+  const durationCells = playlistContainer
+    ? playlistContainer.querySelectorAll(".length")
+    : [];
+  const durationCell = durationCells[currentSong];
+  if (durationCell && Number.isFinite(audio.duration)) {
+    durationCell.textContent = formatTime(audio.duration);
+  }
+  progress();
+});
+audio.addEventListener("ended", () => {
+  if (repeatEnabled) return;
+  if (songs.length > 1) playNextSong(1);
+  else {
+    playing = false;
+    updatePlaybackButton();
+  }
+});
+
+function progress() {
+  if (!progressBar || !progressDot || !currentTimeEl || !DurationEl) return;
+
+  const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+  const currentTime = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+  currentTimeEl.textContent = formatTime(currentTime);
+  DurationEl.textContent = formatTime(duration);
+  const progressPercentage = duration > 0
+    ? Math.min(100, Math.max(0, (currentTime / duration) * 100))
+    : 0;
+  progressDot.style.left = `${progressPercentage}%`;
+}
+
+function setProgress(event) {
+  const duration = audio.duration;
+  if (!progressBar || !Number.isFinite(duration) || duration <= 0) return;
+
+  const bounds = progressBar.getBoundingClientRect();
+  if (bounds.width <= 0) return;
+
+  const progressRatio = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+  audio.currentTime = progressRatio * duration;
+  progress();
+}
+
+if (progressBar) {
+  progressBar.addEventListener("click", setProgress);
+}
+
+audio.addEventListener("timeupdate", progress);
+updatePlaylist();
+loadSong(0);
