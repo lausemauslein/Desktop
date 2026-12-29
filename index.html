@@ -23,38 +23,48 @@
   <!-- Desktop Apps / Icons -->
    <div class="desktop_apps">
     <div id="notesIcon" class="app-icon">
-      <img class="selected-img" src="Notes.png" alt="To-do" style="background-color: white;">
+      <img class="selected-img" src="Media/Notes.png" alt="To-do" style="background-color: white;">
       <p class="app-text">To-do</p>
     </div>
 
     <div id="weatherIcon" class="app-icon">
-      <img class="selected-img" src="cloudy.png" alt="Weather" style="background-color: white;">
+      <img class="selected-img" src="Media/cloudy.png" alt="Weather" style="background-color: white;">
       <p class="app-text">Weather</p>
     </div>
     
     <div id="calculatorIcon" class="app-icon">
-        <img class="selected-img" src="calculator.png" alt="Calculator" style="background-color: white;">
+        <img class="selected-img" src="Media/calculator.png" alt="Calculator" style="background-color: white;">
         <p class="app-text">Calculator</p>
     </div>
 
     <div id="mapIcon" class="app-icon">
-        <img class="selected-img" src="map.png" alt="Map" style="background-color: white;">
+        <img class="selected-img" src="Media/map.png" alt="Map" style="background-color: white;">
         <p class="app-text">Map</p>
     </div>
 
     <div id="crochetIcon" class="app-icon">
-        <img class="selected-img" src="crochet.png" alt="Crochet" style="background-color: white;">
+        <img class="selected-img" src="Media/crochet.png" alt="Crochet" style="background-color: white;">
         <p class="app-text">Crochet<br> Tracker</p>
     </div>
 
     <div id="pomodoroIcon" class="app-icon">
-        <img class="selected-img" src="timer.png" alt="Timer" style="background-color: white;">
+        <img class="selected-img" src="Media/timer.png" alt="Timer" style="background-color: white;">
         <p class="app-text">Pomodoro <br> Timer</p>
     </div>
 
     <div id="playlistIcon" class="app-icon">
-        <img class="selected-img" src="play.png" alt="Music Note" style="background-color: white;">
+        <img class="selected-img" src="Media/play.png" alt="Music Note" style="background-color: white;">
         <p class="app-text">Music</p>
+    </div>
+
+    <div id="GoogleIcon" class="app-icon">
+        <img class="selected-img" src="Media/google.png" alt="Google Icon" style="background-color: white;">
+        <p class="app-text">Google</p>
+    </div>
+
+    <div id="CalendarIcon" class="app-icon">
+        <img class="selected-img" src="Media/Calendar.png" alt="Calendar Icon" style="background-color: white;">
+        <p class="app-text">Calendar</p>
     </div>
 
   </div>
@@ -97,7 +107,7 @@
     <div class="window-content weather">
       <div class="search">
         <input id=" " type="text" placeholder="Type in any location!" spellcheck="false">
-        <button class="add_item"><img class="search_icon" src="search.png" alt="magnifying glass Icon"></button>
+        <button class="add_item"><img class="search_icon" src="Media/search.png" alt="magnifying glass Icon"></button>
       </div>
 
       <div class="error">
@@ -108,7 +118,7 @@
         <h1 class="city">New York</h1>
         <div class="class">
           <div class="basic_info">
-            <img src="rain.png" class="weather_icon">
+            <img src="Media/rain.png" class="weather_icon">
             <h2 class="temperature">22°C</h2>
           </div>
           <div class="details">
@@ -207,14 +217,15 @@
 <div class="window" id="pomodoro" style="display: none;">
   <div class="windowheader" id="pomodoroheader">
     <div class="closebutton" id="pomodoroclose">X</div>
+    <div id="PomodoroSettingsIcon" style="cursor: pointer;">
+        <img class="selected-img gearIcon" src="Media/gear.png" alt="gear Icon">
+      </div>
   </div>
 
   <div class="window-content pomodoro">
     <div class="Heading">
       <h2>Pomodoro Timer</h2>
-      <div id="PomodoroSettingsIcon" style="cursor: pointer;">
-        <img class="selected-img" src="gear.png" alt="gear Icon">
-      </div>
+      
     </div>
 
     <div class="session">
@@ -228,9 +239,9 @@
     </div>
 
     <div class="controls">
-      <button id="startBtn">Start</button>
-      <button id="pauseBtn">Pause</button>
-      <button id="resetBtn">Reset</button>
+      <button id="startBtn" style="background-color: var(--green);">Start</button>
+      <button id="pauseBtn" style="background-color: var(--orange);">Pause</button>
+      <button id="resetBtn" style="background-color: var(--dark_blue);">Reset</button>
     </div>
   </div>
 </div>
@@ -324,6 +335,65 @@
 
     </div>
   </div>
+
+  <div class="window" id="Google" style="display: none;">
+      <div class="windowheader" id="Googleheader">
+        <div class="closebutton" id="Googleclose">X</div>
+      </div>
+
+      <div class="window-content Google">
+        <form action="https://www.google.com/search" method="get" class="SearchBarGoogle">
+          <input class="googleSearch" type="text" id="searInput" placeholder="Google search here!" name="q">
+          <button type="submit"><img src="Media/search.png" alt="search Icon"></button>
+        </form>
+      </div>
+    </div>
+
+  <div class="window" id="Calendar" style="display: none;">
+      <div class="windowheader" id="Calendarheader">
+        <div class="closebutton" id="Calendarclose">X</div>
+      </div>
+
+      <div class="window-content Calendar">
+        <div class="calendar_header">
+          <button id="prev_month" type="button" aria-label="Previous month"><img src="Media/back.png" style="width: 5vh; height: 5vh;"></button>
+          <div id="month_year" class="month_year_controls">
+            <select id="month_select" aria-label="Select month"></select>
+            <select id="year_select" aria-label="Select year"></select>
+          </div>
+          <button id="next_month" type="button" aria-label="Next month"><img src="Media/forward.png" style="width: 5vh; height: 5vh;"></button>
+        </div>
+
+        <div class="calendar_body">
+          <div class="calendar_weekdays">
+            <div class="Sun">Sun</div>
+            <div class="Mon">Mon</div>
+            <div class="Tue">Tue</div>
+            <div class="Wed">Wed</div>
+            <div class="Thu">Thu</div>
+            <div class="Fri">Fri</div>
+            <div class="Sat">Sat</div>
+          </div>
+          <div class="calendar_dates"></div>
+        </div>
+
+        <aside class="event_panel" aria-live="polite">
+          <h3 id="selected_date_heading">Select a date</h3>
+
+          <form id="event_form" class="event_form">
+            <input type="text" id="event_title" placeholder="Event title" required />
+            <div class="event_form_row">
+              <input type="time" id="event_time" aria-label="Event Time" />
+              <input type="text" id="event_location" placeholder="Location of the Event" />
+            </div>
+            <input type="text" id="event_notes" placeholder="Details" />
+            <button type="submit" class="save_event_btn">Add Event</button>
+          </form>
+
+          <ul id="event_list" class="event_list"></ul>
+        </aside>
+      </div>
+    </div>
 
   <script src="main.js" defer></script>
   <script src="map.js" defer></script>
