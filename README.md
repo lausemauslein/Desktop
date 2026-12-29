@@ -6,4 +6,5 @@ Images:
 
 Icons:
 -Self Designed
--Font Awesome
+-Pixabay
+-Unsplash
