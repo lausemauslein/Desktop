@@ -32,6 +32,8 @@ initializeWindow("crochet")
 initializeWindow("pomodoro")
 initializeWindow("PomodoroSettings")
 initializeWindow("playlist")
+initializeWindow("Google")
+initializeWindow("Calendar")
 
 var welcomeScreen = document.querySelector("#window");
 if (welcomeScreen) {
@@ -228,16 +230,16 @@ async function checkWeather(city){
     document.querySelector(".wind_text").textContent = data.wind.speed + " km/h";
 
     const iconByCondition = {
-      Clouds: "cloudy.png",
-      Clear: "clear.png",
-      Rain: "rain.png",
-      Drizzle: "rain.png",
-      Mist: "mist.png",
-      Haze: "mist.png",
-      Fog: "mist.png",
-      Snow: "snow.png"
+      Clouds: "Media/cloudy.png",
+      Clear: "Media/clear.png",
+      Rain: "Media/rain.png",
+      Drizzle: "Media/rain.png",
+      Mist: "Media/mist.png",
+      Haze: "Media/mist.png",
+      Fog: "Media/mist.png",
+      Snow: "Media/snow.png"
     };
-    weatherIcon.src = iconByCondition[data.weather[0].main] || "mist.png";
+    weatherIcon.src = iconByCondition[data.weather[0].main] || "Media/mist.png";
     weatherDisplay.style.display = "flex";
     errorDisplay.style.display = "none";
   } catch (error) {
@@ -370,11 +372,11 @@ class PomodoroTimer {
     this.sessionCount = 0;
     this.currentSession = "focus";
     this.sounds = {
-        kitchen: new Audio('kitchen.mp3'),
-        bell: new Audio('bell.mp3'),
-        bird: new Audio('bird.mp3'),
-        digital: new Audio('digital.mp3'),
-        wood: new Audio('wood.mp3')
+        kitchen: new Audio('Media/kitchen.mp3'),
+        bell: new Audio('Media/bell.mp3'),
+        bird: new Audio('Media/bird.mp3'),
+        digital: new Audio('Media/digital.mp3'),
+        wood: new Audio('Media/wood.mp3')
     };
     this.initElements();
     this.loadSettings();
@@ -382,8 +384,9 @@ class PomodoroTimer {
     this.updateDisplay();
   }
 
-  initElements() {
+initElements() {
     this.timerDisplay = document.getElementById('timer');
+    this.pomodoroWindow = document.getElementById('pomodoro');
     this.startBtn = document.getElementById('startBtn');
     this.pauseBtn = document.getElementById('pauseBtn');
     this.resetBtn = document.getElementById('resetBtn');
@@ -402,35 +405,44 @@ class PomodoroTimer {
 
   bindEvents() {
     if (this.startBtn)
-        this.startBtn.addEventListener('click', () => this.start());
+      this.startBtn.addEventListener('click', () => this.start());
     if (this.pauseBtn)
-        this.pauseBtn.addEventListener('click', () => this.pause());
+      this.pauseBtn.addEventListener('click', () => this.pause());
     if (this.resetBtn)
-        this.resetBtn.addEventListener('click', () => this.reset());
+      this.resetBtn.addEventListener('click', () => this.reset());
     if (this.focusBtn)
-        this.focusBtn.addEventListener('click', () => this.setFocus());
+      this.focusBtn.addEventListener('click', () => this.setFocus());
     if (this.shortBreakBtn)
-        this.shortBreakBtn.addEventListener('click', () => this.setShortBreak());
+      this.shortBreakBtn.addEventListener('click', () => this.setShortBreak());
     if (this.longBreakBtn)
-        this.longBreakBtn.addEventListener('click', () => this.setLongBreak());
+      this.longBreakBtn.addEventListener('click', () => this.setLongBreak());
     if (this.focusInput)
-        this.focusInput.addEventListener('input', () => this.updateTimes());
+      this.focusInput.addEventListener('input', () => this.updateTimes());
     if (this.shortBreakInput)
-        this.shortBreakInput.addEventListener('input', () => this.updateTimes());
+      this.shortBreakInput.addEventListener('input', () => this.updateTimes());
     if (this.longBreakInput)
-        this.longBreakInput.addEventListener('input', () => this.updateTimes());
+      this.longBreakInput.addEventListener('input', () => this.updateTimes());
     if (this.volumeControl)
-        this.volumeControl.addEventListener('input', () => this.updateVolume());
+      this.volumeControl.addEventListener('input', () => this.updateVolume());
     if (this.settingsIcon)
-        this.settingsIcon.addEventListener(
-            'click',
-            () => openWindow(this.settingsWindow)
-        );
+      this.settingsIcon.addEventListener('click', () => openWindow(this.settingsWindow));
     if (this.settingsClose)
-        this.settingsClose.addEventListener(
-            'click',
-            () => this.saveSettings()
-        );
+      this.settingsClose.addEventListener('click', () => this.saveSettings());
+
+    // Set initial background color
+    this.updateBackground();
+  }
+
+  updateBackground() {
+    if (!this.pomodoroWindow) return;
+
+    const colors = {
+      focus: "rgba(224, 255, 255,0.698)",
+      shortBreak: "rgba(153, 195, 250, 0.698)",
+      longBreak: "rgba(129, 177, 240, 0.698)"
+    };
+
+    this.pomodoroWindow.style.backgroundColor = colors[this.currentSession] || "";
   }
 
   setFocus() {
@@ -438,6 +450,7 @@ class PomodoroTimer {
     this.currentSession = "focus";
     this.currentTime = this.focusTime;
     this.updateDisplay();
+    this.updateBackground();
   }
 
   setShortBreak() {
@@ -445,6 +458,7 @@ class PomodoroTimer {
     this.currentSession = "shortBreak";
     this.currentTime = this.shortBreak;
     this.updateDisplay();
+    this.updateBackground();
   }
 
   setLongBreak() {
@@ -452,6 +466,7 @@ class PomodoroTimer {
     this.currentSession = "longBreak";
     this.currentTime = this.longBreak;
     this.updateDisplay();
+    this.updateBackground();
   }
 
   updateTimes() {
@@ -634,8 +649,8 @@ const songs = [
   {
     title:"Lea Fruehbeiss Podcast",
     artist:"Lea Fruehbeiss",
-    img_src:"city.jpg",
-    src:"Music Media/Lea_Fruehbeiss_Podcast.mp3",
+    img_src:"Media/city.jpg",
+    src:"Media/Music Media/Lea_Fruehbeiss_Podcast.mp3",
   }
 ];
 
@@ -836,3 +851,221 @@ if (progressBar) {
 audio.addEventListener("timeupdate", progress);
 updatePlaylist();
 loadSong(0);
+
+/* Google */
+const googleForm = document.querySelector(".SearchBarGoogle");
+const googleInput = document.querySelector(".googleSearch");
+
+if (googleForm && googleInput) {
+  googleForm.addEventListener("submit", function(event){
+    event.preventDefault();
+    const query = googleInput.value.trim();
+    if(!query) return;
+    const url = "https://www.google.com/search?q="+encodeURIComponent(query);
+    window.open(
+      url,"GoogleSeachWindow","popup=yes, width=1000, height=700, resizable=yes, scrollbars=yes"
+    );
+  });
+}
+
+/* Calendar */
+(() => {
+  const calendarWin = document.getElementById('Calendar');
+  if (!calendarWin) return;
+
+  const calendarDates = calendarWin.querySelector('.calendar_dates');
+  const monthSelect = calendarWin.querySelector('#month_select');
+  const yearSelect = calendarWin.querySelector('#year_select');
+  const prevMonthBtn = calendarWin.querySelector('#prev_month');
+  const nextMonthBtn = calendarWin.querySelector('#next_month');
+  const selectedDateHeading = calendarWin.querySelector('#selected_date_heading');
+  const eventForm = calendarWin.querySelector('#event_form');
+  const eventTitleInput = calendarWin.querySelector('#event_title');
+  const eventTimeInput = calendarWin.querySelector('#event_time');
+  const eventLocationInput = calendarWin.querySelector('#event_location');
+  const eventNotesInput = calendarWin.querySelector('#event_notes');
+  const eventList = calendarWin.querySelector('#event_list');
+  const eventsByDate = {};
+  const currentDate = new Date();
+  let currentMonth = currentDate.getMonth();
+  let currentYear = currentDate.getFullYear();
+  let selectedDateKey = formatDateKey(
+    currentYear,
+    currentMonth,
+    currentDate.getDate()
+  );
+  const months = ['January', 'February', 'March', 'April', 'May', 'June','July', 'August', 'September', 'October', 'November', 'December'];
+
+  function formatDateKey(year, month, day) {
+    return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  }
+
+  function populateDropdowns() {
+    months.forEach((name, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = name;
+      monthSelect.appendChild(opt);
+    });
+    for (let y = currentYear - 50; y <= currentYear + 50; y++) {
+      const opt = document.createElement('option');
+      opt.value = y;
+      opt.textContent = y;
+      yearSelect.appendChild(opt);
+    }
+  }
+
+  function syncDropdowns(month, year) {
+    monthSelect.value = String(month);
+    yearSelect.value = String(year);
+  }
+
+  function renderCalendar(month, year) {
+    calendarDates.innerHTML = '';
+    syncDropdowns(month, year);
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = new Date();
+    for (let i = 0; i < firstDay; i++) {
+      const blank = document.createElement('div');
+      blank.classList.add('blank_day');
+      calendarDates.appendChild(blank);
+    }
+    for (let i = 1; i <= daysInMonth; i++) {
+      const day = document.createElement('div');
+      const dateKey = formatDateKey(year, month, i);
+
+      const dayNum = document.createElement('span');
+      dayNum.classList.add('day_number');
+      dayNum.textContent = i;
+      day.appendChild(dayNum);
+      if (
+        i === today.getDate() &&
+        year === today.getFullYear() &&
+        month === today.getMonth()
+      ) {
+        day.classList.add('current_date');
+      }
+      if (dateKey === selectedDateKey) {
+        day.classList.add('selected_date');
+      }
+      if (eventsByDate[dateKey]?.length) {
+        const dot = document.createElement('span');
+        dot.classList.add('event_dot');
+        day.appendChild(dot);
+      }
+      day.addEventListener('click', () => {
+        selectedDateKey = dateKey;
+        renderCalendar(currentMonth, currentYear);
+        renderEventPanel();
+      });
+      calendarDates.appendChild(day);
+    }
+  }
+
+  function renderEventPanel() {
+    const [y, m, d] = selectedDateKey.split('-').map(Number);
+    selectedDateHeading.textContent = new Date(y, m - 1, d).toLocaleDateString(
+      undefined,
+      { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }
+    );
+    const dayEvents = (eventsByDate[selectedDateKey] || [])
+      .slice()
+      .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+
+    eventList.innerHTML = '';
+    if (!dayEvents.length) {
+      const empty = document.createElement('li');
+      empty.className = 'event_meta';
+      empty.textContent = 'No events for this date yet.';
+      eventList.appendChild(empty);
+      return;
+    }
+    dayEvents.forEach((ev) => {
+      const li = document.createElement('li');
+      li.className = 'event_item';
+      const info = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = ev.title;
+      info.appendChild(title);
+      const metaParts = [];
+      if (ev.time) metaParts.push(ev.time);
+      if (ev.location) metaParts.push(ev.location);
+      if (metaParts.length) {
+        const meta = document.createElement('div');
+        meta.className = 'event_meta';
+        meta.textContent = metaParts.join(' • ');
+        info.appendChild(meta);
+      }
+      if (ev.notes) {
+        const notes = document.createElement('div');
+        notes.className = 'event_meta';
+        notes.textContent = ev.notes;
+        info.appendChild(notes);
+      }
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'delete_event_btn';
+      delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', () => {
+        eventsByDate[selectedDateKey] = (eventsByDate[selectedDateKey] || []).filter(
+          (item) => item.id !== ev.id
+        );
+        if (!eventsByDate[selectedDateKey].length) delete eventsByDate[selectedDateKey];
+        renderCalendar(currentMonth, currentYear);
+        renderEventPanel();
+      });
+      li.append(info, delBtn);
+      eventList.appendChild(li);
+    });
+  }
+
+  eventForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = eventTitleInput.value.trim();
+    if (!title) return;
+    eventsByDate[selectedDateKey] ??= [];
+    eventsByDate[selectedDateKey].push({
+      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+      title,
+      time: eventTimeInput.value,
+      location: eventLocationInput.value.trim(),
+      notes: eventNotesInput.value.trim()
+    });
+    eventForm.reset();
+    renderCalendar(currentMonth, currentYear);
+    renderEventPanel();
+  });
+
+  monthSelect.addEventListener('change', () => {
+    currentMonth = Number(monthSelect.value);
+    renderCalendar(currentMonth, currentYear);
+  });
+  
+  yearSelect.addEventListener('change', () => {
+    currentYear = Number(yearSelect.value);
+    renderCalendar(currentMonth, currentYear);
+  });
+
+  prevMonthBtn.addEventListener('click', () => {
+    currentMonth--;
+    if (currentMonth < 0) {
+      currentMonth = 11;
+      currentYear--;
+    }
+    renderCalendar(currentMonth, currentYear);
+  });
+
+  nextMonthBtn.addEventListener('click', () => {
+    currentMonth++;
+    if (currentMonth > 11) {
+      currentMonth = 0;
+      currentYear++;
+    }
+    renderCalendar(currentMonth, currentYear);
+  });
+
+  populateDropdowns();
+  renderCalendar(currentMonth, currentYear);
+  renderEventPanel();
+})();
