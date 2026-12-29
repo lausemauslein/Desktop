@@ -1,17 +1,22 @@
 :root{
   --head_blue:#cfe8ef;
-  --head_blue_hover:#e6f8fd;
+  --head_blue_hover:#dbf6fd;
   --fake_black:#1d3f49;
-  --light_white:#ffffffb2;
-  --blue_two:#aad8fd;
-  --blue_two_hover:#8dcafc;
+  --light_white:rgba(255, 255, 255, 0.698);
+  --blue_two:#9ad0fc;
+  --blue_two_hover:#b7defd;
   --light_gray:#8d9fb8;
   --dark_blue:#4277b3;
+  --green:#3CB371;
+  --red:#d64764;
+  --orange:#ff581b;
+  --off_white:#f8f8ff;
+  --dark_blue_hover:#67a3e7;
 }
 
 
 body {
-  background-image: url('Sky.jpg');
+  background-image: url('Media/Sky.jpg');
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: cover;
@@ -489,27 +494,30 @@ iframe{
 }
 
 /* Pomodoro Timer */
-.pomodoro .Heading{
-  display: flex; 
-  align-items: center; 
-  justify-content: center; 
-  gap: 10px;
+.pomodoro h2{
   padding-top: 0;
   margin-top: 0;
-  padding-left: 2vh;
-  color: var(--fake_black);
+  padding: 1vh 2vh 0 2vh;
 }
 
-.pomodoro .selected-img{
-  width: 5vh;
-  height: 5vh;
+#pomodoroheader{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gearIcon{
+  width: 30px;
+  height: 30px;
+  padding: none;
+  margin: none;
 }
 
 .timer-display {
-  font-size: 13vh;
+  font-size: 15vh;
   text-align: center;
   font-weight: bold;
-  color: var(--light_gray);
+  color: var(--blue_two_hover);
   margin: 0 0 1vh 0;
 }
 
@@ -525,19 +533,26 @@ iframe{
   border-radius: 10vh;
   padding: 0.8vh 1.5vh;
   border: none;
-  color: var(--fake_black);
+  color: var(--off_white);
   cursor: pointer;
   transition: transform 0.2s, background-color 0.2s;
   box-sizing: border-box;
   font-family: inherit;
-  background-color: var(--head_blue);
+  background-color: var(--dark_blue);
   outline: none;
   margin: 0;
 }
 
-.controls button:hover, .session button:hover {
+.session button:hover {
   transform: translateY(-2px);
-  background-color: var(--blue_two);
+  background-color: var(--dark_blue_hover);
+}
+
+.controls button:hover{
+  transform: translateY(-2px);
+  --dark_blue:#67a3e7;
+  --green:#4ae28f;
+  --orange:#ff9169;
 }
 
  /* Pomodoro Timer Settings */ 
@@ -672,7 +687,7 @@ iframe{
   height: 30vh;
   top: 0;
   bottom: 0;
-  background: url(city.jpg) no-repeat;
+  background: url('Media/city.jpg') no-repeat;
   background-position: center;
   transform-origin: 0% 0%;
   z-index: 99;  
@@ -891,4 +906,259 @@ iframe{
   align-items: center;
   justify-content: space-between;
   transition: all 0.3s;
+}
+
+/* Google */
+.window-content .Google{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.SearchBarGoogle button img{  
+  width: 20px;
+  height: 20px;
+}
+
+.SearchBarGoogle .googleSearch{
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 1.2vh 2vh;
+  background: transparent;
+  color: var(--fake_black);
+  border-radius: 10vh;
+}
+
+.SearchBarGoogle button, .SearchBarGoogle input{
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.SearchBarGoogle{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color:var(--head_blue);
+  border-radius: 3vh;
+  padding: 0;
+  margin-bottom: 2.5vh;
+  width: auto;
+}
+
+.SearchBarGoogle button {
+  border-radius: 10vh;
+  background-color: var(--blue_two);
+  color: var(--fake_black);
+  border: none;
+  outline: none;
+  padding: 1.2vh 2.5vh;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Calendar */
+#Calendar .window-content.Calendar {
+  display: flex;
+  flex-direction: column;
+  width: 70vh;
+  max-height: 70vh;
+  color: var(--fake_black);
+  text-align: left; 
+  overflow: scroll;
+  scrollbar-width: none;
+}
+
+#Calendar .calendar_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+}
+
+#Calendar .calendar_header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+#Calendar .calendar_header button:hover {
+  transform: scale(1.236);
+}
+
+#Calendar #month_year {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+#Calendar #month_year select {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border: 1px solid var(--blue_two);
+  border-radius: 10vh;
+  background-color: var(--head_blue_hover);
+  color: var(--fake_black);
+  cursor: pointer;
+  outline: none;
+}
+
+#Calendar .calendar_weekdays,
+#Calendar .calendar_dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+#Calendar .calendar_weekdays {
+  background-color: var(--dark_blue);
+  color: var(--off_white);
+  border-radius: 12px 12px 0 0;
+  font-weight: bold;
+  font-size: 2vh;
+  margin-bottom: 0.5vh;
+}
+
+#Calendar .calendar_weekdays div {
+  text-align: center;
+  padding: 7px 4px;
+}
+
+#Calendar .calendar_dates div {
+  height: 6vh;
+  padding: 0.6vh;
+  border-bottom: 1px solid var(--dark_blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  font-size: 2.2vh;
+  color: var(--fake_black);
+}
+
+#Calendar .calendar_dates div.blank_day {
+  cursor: default;
+}
+
+#Calendar .calendar_dates div:not(.blank_day):hover {
+  background-color: var(--head_blue_hover);
+  border-radius: 1.2vh;
+  border-bottom: 1px solid var(--dark_blue);
+}
+
+#Calendar .calendar_dates div.selected_date {
+  background-color: var(--head_blue);
+  border-radius: 1.2vh;
+  border: none;
+  border-bottom: 1px solid var(--dark_blue);
+}
+
+#Calendar .current_date .day_number {
+  background-color: var(--dark_blue);
+  color: #ffffff;
+  border-radius: 50%;
+  width: 4vh;
+  height: 4vh;
+  line-height: 4vh;
+  text-align: center;
+}
+
+#Calendar .event_dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--blue_two);
+}
+
+#Calendar .event_panel {
+  padding-top: 5vh;
+}
+
+#Calendar .event_panel h3 {
+  margin: 0 0 8px;
+  font-size: 2.5vh;
+  color: var(--fake_black);
+}
+
+#Calendar .event_form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#Calendar .event_form_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#Calendar .event_form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1vh 1.5vh;
+  border: none;
+  border-radius: 2vh;
+  font: inherit;
+  font-size: 2vh;
+  background-color: var(--head_blue);
+  color: var(--fake_black);
+}
+
+#Calendar .save_event_btn {
+  background-color: var(--blue_two);
+  color: var(--fake_black);
+  border: none;
+  border-radius: 10vh;
+  padding: 1vh 1.5vh;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#Calendar .save_event_btn:hover {
+  background-color: var(--blue_two_hover);
+}
+
+#Calendar .event_list {
+  list-style: none;
+  margin: 1vh 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+
+#Calendar .event_item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1vh;
+  padding: 1vh 1.2vh;
+  background-color: var(--head_blue);
+  border-radius: 2vh;
+  font-size: 2.3vh;
+}
+
+#Calendar .event_meta {
+  color: var(--fake_black);
+  margin-top: 0.5vh;
+  font-size: 2.2vh;
+}
+
+#Calendar .delete_event_btn {
+  border: none;
+  background-color: var(--red);
+  border-radius: 10vh;
+  padding: 0.5vh 1vh;
+  cursor: pointer;
+  font-size: 2vh;
+  color: var(--fake_black);
+}
+
+#Calendar .delete_event_btn:hover {
+  background-color: rgb(253, 40, 82);
+  color: var(--off_white);
 }
